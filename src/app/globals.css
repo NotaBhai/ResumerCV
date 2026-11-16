@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --top-nav-bar-height: 4rem; /* 64px */
+  --resume-control-bar-height: 48px;
+  --resume-padding: 1.5rem;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  PRINT STYLES — isolate ONLY the resume sheet on Page 1 with no blanks     */
+/* -------------------------------------------------------------------------- */
+@media print {
+  /* 1. Hide site chrome and every non-resume block.
+        Using display:none (NOT visibility:hidden) so hidden content does not
+        reserve layout height and push the resume onto page 2. */
+  body > header,
+  body > footer,
+  header,
+  footer,
+  nav,
+  [data-print-hide] {
+    display: none !important;
+  }
+
+  /* 2. Reset the scroll/height chain from <html> down to the sheet. */
+  html,
+  body {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  /* body is a flex column on screen — neutralise it for print flow. */
+  body {
+    display: block !important;
+  }
+
+  main {
+    display: block !important;
+    flex: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Page sections + the wrappers that carry max-width / padding / borders. */
+  main > section,
+  main > section > div,
+  #resume-workspace,
+  #resume-grid,
+  #resume-print-wrapper,
+  #resume-preview-column,
+  #resume-preview-column > div {
+    display: block !important;
+    position: static !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    width: auto !important;
+    max-width: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  #resume-print-wrapper {
+    display: block !important;
+  }
+
+  /* Remove the live-preview scale transform and its inline sizing so the
+     sheet renders at true 1:1 A4 size starting at the top-left of page 1. */
+  #resume-sheet {
+    display: block !important;
+    transform: none !important;
+    transform-origin: top left !important;
+    width: 210mm !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* The actual A4 sheet. Keep its internal padding but prevent trailing breaks. */
+  #resume-print-container {
+    width: 210mm !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 20mm !important;
+    box-sizing: border-box !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+    page-break-before: auto !important;
+    break-before: auto !important;
+  }
+
+  /* Ensure headings/blocks don't generate stray break pages. */
+  #resume-print-container > * {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Make sure template colours, borders and badges survive printing/PDF. */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+}
