@@ -78,9 +78,9 @@ export default function ATSScannerTool() {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-      <div className="lg:col-span-2 space-y-6">
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-slate-200 space-y-5">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">
+      <div className="min-w-0 space-y-6 lg:col-span-2">
+        <div className="space-y-5 rounded-lg border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
           {/* PDF uploader */}
           <div>
             <span className="block text-sm font-bold text-slate-700 mb-2">Upload PDF (optional)</span>
@@ -97,7 +97,7 @@ export default function ATSScannerTool() {
                 if (f) handlePdf(f);
               }}
               onClick={() => !isParsing && fileInputRef.current?.click()}
-              className={`flex cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-dashed px-4 py-5 text-sm transition-colors ${
+              className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed px-3 py-5 text-center text-sm transition-colors sm:flex-row sm:px-4 ${
                 isDragging ? 'border-primary bg-blue-50' : 'border-slate-300 bg-slate-50 hover:border-primary hover:bg-blue-50/40'
               }`}
             >
@@ -119,9 +119,10 @@ export default function ATSScannerTool() {
                 </>
               ) : (
                 <>
-                  <FileText size={18} className="text-primary" />
-                  <span className="text-slate-600">
-                    Drag & drop a PDF here or <span className="font-semibold text-primary">browse</span> — we'll extract the text for you.
+                  <FileText size={18} className="shrink-0 text-primary" />
+                  <span className="break-anywhere text-slate-600">
+                    Drag & drop a PDF here or <span className="font-semibold text-primary">browse</span> — we'll
+                    extract the text for you.
                   </span>
                 </>
               )}
@@ -140,7 +141,7 @@ export default function ATSScannerTool() {
             </label>
             <textarea
               id="resume-input"
-              className="w-full h-64 p-4 border border-slate-300 rounded-md focus:ring-2 focus:ring-primary focus:border-transparent text-sm font-mono"
+              className="h-56 w-full rounded-md border border-slate-300 p-3 text-sm font-mono focus:border-transparent focus:ring-2 focus:ring-primary sm:h-64 sm:p-4"
               value={resumeText}
               onChange={(e) => setResumeText(e.target.value)}
               placeholder="Paste all text from your resume PDF or Word document here..."
@@ -152,7 +153,7 @@ export default function ATSScannerTool() {
             </label>
             <textarea
               id="jd-input"
-              className="w-full h-32 p-4 border border-slate-300 rounded-md focus:ring-2 focus:ring-primary focus:border-transparent text-sm"
+              className="h-32 w-full rounded-md border border-slate-300 p-3 text-sm focus:border-transparent focus:ring-2 focus:ring-primary sm:p-4"
               value={jdText}
               onChange={(e) => setJdText(e.target.value)}
               placeholder="Paste the job requirements to get a keyword match score..."
@@ -167,28 +168,28 @@ export default function ATSScannerTool() {
         </div>
       </div>
 
-      <div className="space-y-6">
+      <div className="min-w-0 space-y-6">
         {scanResult ? (
-          <div className="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
-            <h3 className="text-xl font-bold text-slate-800 mb-6 border-b pb-2">Your ATS Report</h3>
+          <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+            <h3 className="mb-6 border-b pb-2 text-lg font-bold text-slate-800 sm:text-xl">Your ATS Report</h3>
 
-            <div className="flex flex-col items-center justify-center mb-8">
+            <div className="mb-8 flex flex-col items-center justify-center">
               <div
-                className={`text-6xl font-extrabold ${
+                className={`text-5xl font-extrabold sm:text-6xl ${
                   scanResult.finalScore > 75 ? 'text-success' : scanResult.finalScore > 50 ? 'text-yellow-500' : 'text-danger'
                 }`}
               >
                 {scanResult.finalScore}
-                <span className="text-3xl text-slate-400">%</span>
+                <span className="text-2xl text-slate-400 sm:text-3xl">%</span>
               </div>
-              <p className="text-sm font-semibold text-slate-500 mt-2">OVERALL ATS SCORE</p>
+              <p className="mt-2 text-xs font-semibold text-slate-500 sm:text-sm">OVERALL ATS SCORE</p>
             </div>
 
             <div className="space-y-6 text-sm">
               <div>
-                <div className="flex justify-between font-semibold mb-2">
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-1 font-semibold">
                   <span className="text-slate-700">JD Keyword Match</span>
-                  <span className={jdText ? 'text-primary' : 'text-slate-400'}>
+                  <span className={`shrink-0 ${jdText ? 'text-primary' : 'text-slate-400'}`}>
                     {jdText ? `${scanResult.matchResult.score}/100` : 'No JD'}
                   </span>
                 </div>
@@ -199,29 +200,29 @@ export default function ATSScannerTool() {
                   ></div>
                 </div>
                 {jdText && scanResult.matchResult.missing.length > 0 && (
-                  <p className="text-xs text-danger mt-2 font-medium">
+                  <p className="mt-2 break-anywhere text-xs font-medium text-danger">
                     Missing: {scanResult.matchResult.missing.slice(0, 5).join(', ')}...
                   </p>
                 )}
               </div>
 
               <div>
-                <div className="flex justify-between font-semibold mb-2">
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-1 font-semibold">
                   <span className="text-slate-700">Action Verbs Used</span>
-                  <span className="text-primary">{scanResult.verbScore}/100</span>
+                  <span className="shrink-0 text-primary">{scanResult.verbScore}/100</span>
                 </div>
                 <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
                   <div className="bg-success h-full rounded-full transition-all" style={{ width: `${scanResult.verbScore}%` }}></div>
                 </div>
-                <p className="text-xs text-slate-500 mt-2 font-medium">
+                <p className="mt-2 break-anywhere text-xs font-medium text-slate-500">
                   Found: {scanResult.foundVerbs.join(', ') || 'None detected'}
                 </p>
               </div>
 
               <div>
-                <div className="flex justify-between font-semibold mb-2">
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-1 font-semibold">
                   <span className="text-slate-700">Quantifiable Metrics (%, $)</span>
-                  <span className="text-primary">{scanResult.metricsScore}/100</span>
+                  <span className="shrink-0 text-primary">{scanResult.metricsScore}/100</span>
                 </div>
                 <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
                   <div className="bg-success h-full rounded-full transition-all" style={{ width: `${scanResult.metricsScore}%` }}></div>
@@ -232,9 +233,9 @@ export default function ATSScannerTool() {
               </div>
 
               <div className="pt-4 border-t border-slate-100">
-                <p className="font-semibold text-slate-700 flex justify-between">
+                <p className="flex flex-wrap items-center justify-between gap-1 font-semibold text-slate-700">
                   <span>Word Count / Length</span>
-                  <span className={scanResult.lengthScore === 100 ? 'text-success' : 'text-yellow-600'}>
+                  <span className={`shrink-0 ${scanResult.lengthScore === 100 ? 'text-success' : 'text-yellow-600'}`}>
                     {scanResult.wordCount} words
                   </span>
                 </p>
@@ -242,12 +243,14 @@ export default function ATSScannerTool() {
             </div>
           </div>
         ) : (
-          <div className="h-[400px] flex flex-col items-center justify-center bg-slate-50 border-2 border-dashed border-slate-300 rounded-lg p-6 text-center">
-            <div className="text-4xl mb-4" aria-hidden="true">
+          <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 p-6 py-10 text-center sm:h-[400px]">
+            <div className="mb-4 text-4xl" aria-hidden="true">
               🔍
             </div>
-            <h3 className="font-bold text-slate-700 mb-2">Awaiting Scan</h3>
-            <p className="text-sm text-slate-500">Upload a PDF or paste your text and click 'Run ATS Scan' to generate your detailed report.</p>
+            <h3 className="mb-2 font-bold text-slate-700">Awaiting Scan</h3>
+            <p className="text-sm text-slate-500">
+              Upload a PDF or paste your text and click 'Run ATS Scan' to generate your detailed report.
+            </p>
           </div>
         )}
 

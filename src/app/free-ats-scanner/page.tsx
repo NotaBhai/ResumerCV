@@ -159,12 +159,12 @@ export default function FreeAtsScannerPage() {
 
       {/* ABOVE THE FOLD — scanner first */}
       <section className="border-b border-gray-200 bg-slate-50">
-        <div className="mx-auto max-w-7xl px-4 pt-10 pb-4">
+        <div className="mx-auto max-w-7xl px-4 pb-4 pt-8 sm:pt-10">
           <div className="mb-6 max-w-3xl">
-            <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+            <h1 className="text-2xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
               Free ATS Resume Checker: Scan Your ATS Score Instantly
             </h1>
-            <p className="mt-3 text-lg leading-relaxed text-gray-600">
+            <p className="mt-3 text-base leading-relaxed text-gray-600 sm:text-lg">
               Upload your resume PDF, add the job description, and get a free ATS score in seconds.
               This private resume keyword scanner runs entirely in your browser.
             </p>
@@ -176,14 +176,14 @@ export default function FreeAtsScannerPage() {
       </section>
 
       {/* SEO CONTENT BELOW THE TOOL */}
-      <div className="mx-auto max-w-7xl space-y-20 px-4 py-20">
+      <div className="mx-auto max-w-7xl space-y-14 px-4 py-14 sm:space-y-20 sm:py-20">
         <section>
           <SectionHeading
             eyebrow="How it works"
             title="How to check your resume ATS score"
             intro="A quick, four-step scan gives you a clear picture of how an Applicant Tracking System is likely to rank your resume."
           />
-          <div className="mt-12">
+          <div className="mt-8 sm:mt-12">
             <HowItWorks steps={STEPS} />
           </div>
         </section>
@@ -194,7 +194,7 @@ export default function FreeAtsScannerPage() {
             title="Key benefits of our free ATS scanner"
             intro="Catch the problems that quietly sink applications before you send another one into the void."
           />
-          <div className="mt-12">
+          <div className="mt-8 sm:mt-12">
             <BenefitGrid benefits={BENEFITS} />
           </div>
         </section>
@@ -278,7 +278,7 @@ export default function FreeAtsScannerPage() {
             title="ATS scanner FAQs"
             intro="Answers to the questions job seekers ask most about ATS scores and resume scanning."
           />
-          <div className="mt-12">
+          <div className="mt-8 sm:mt-12">
             <FaqAccordion items={FAQS} />
           </div>
         </section>

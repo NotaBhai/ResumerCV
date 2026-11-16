@@ -152,29 +152,33 @@ export default function AtsFriendlyTemplatesPage() {
 
       {/* ABOVE THE FOLD — template browser first */}
       <section className="border-b border-gray-200 bg-white">
-        <div className="mx-auto max-w-7xl px-4 pt-12 pb-8">
-          <div className="mx-auto mb-10 max-w-3xl text-center">
-            <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+        <div className="mx-auto max-w-7xl px-4 pb-8 pt-8 sm:pt-12">
+          <div className="mx-auto mb-8 max-w-3xl text-center sm:mb-10">
+            <h1 className="text-2xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
               ATS-Friendly Resume Templates: Free Modern CV Formats
             </h1>
-            <p className="mt-4 text-lg leading-relaxed text-gray-600">
+            <p className="mt-4 text-base leading-relaxed text-gray-600 sm:text-lg">
               Choose a professional template built to pass Applicant Tracking Systems. Edit it online
               for free, then download a clean PDF with no sign-up and no watermark.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {sampleResumes.map((resume) => (
-              <Link key={resume.id} href={`/ats-friendly-resume-templates/${resume.id}`} className="group block h-full">
-                <div className="flex h-full flex-col justify-between rounded-xl border border-gray-200 bg-white p-7 shadow-sm transition-all hover:border-blue-500 hover:shadow-md">
+              <Link
+                key={resume.id}
+                href={`/ats-friendly-resume-templates/${resume.id}`}
+                className="group block h-full min-w-0"
+              >
+                <div className="flex h-full min-w-0 flex-col justify-between rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:border-blue-500 hover:shadow-md sm:p-7">
                   <div>
-                    <h2 className="mb-3 text-xl font-bold text-gray-900 group-hover:text-blue-600">
+                    <h2 className="mb-3 text-lg font-bold text-gray-900 group-hover:text-blue-600 sm:text-xl">
                       {resume.title} Resume Template
                     </h2>
-                    <p className="mb-5 leading-relaxed text-gray-600">{resume.description}</p>
+                    <p className="mb-5 break-anywhere leading-relaxed text-gray-600">{resume.description}</p>
                     <div className="mb-5 flex flex-wrap gap-2">
                       {resume.keywords.slice(0, 3).map((kw) => (
-                        <span key={kw} className="rounded bg-gray-100 px-2 py-1 text-xs font-medium text-gray-600">
+                        <span key={kw} className="max-w-full break-anywhere rounded bg-gray-100 px-2 py-1 text-xs font-medium text-gray-600">
                           {kw}
                         </span>
                       ))}
@@ -197,14 +201,14 @@ export default function AtsFriendlyTemplatesPage() {
       </section>
 
       {/* SEO CONTENT BELOW THE TOOL */}
-      <div className="mx-auto max-w-7xl space-y-20 px-4 py-20">
+      <div className="mx-auto max-w-7xl space-y-14 px-4 py-14 sm:space-y-20 sm:py-20">
         <section>
           <SectionHeading
             eyebrow="How it works"
             title="How to use a free resume template"
             intro="Four steps from picking a format to downloading a resume that is ready to submit."
           />
-          <div className="mt-12">
+          <div className="mt-8 sm:mt-12">
             <HowItWorks steps={STEPS} />
           </div>
         </section>
@@ -215,7 +219,7 @@ export default function AtsFriendlyTemplatesPage() {
             title="Key benefits of our resume templates"
             intro="Formats designed for real hiring pipelines, not just good looks."
           />
-          <div className="mt-12">
+          <div className="mt-8 sm:mt-12">
             <BenefitGrid benefits={BENEFITS} />
           </div>
         </section>
@@ -297,7 +301,7 @@ export default function AtsFriendlyTemplatesPage() {
             title="Resume template FAQs"
             intro="What job seekers ask most about choosing and using free resume templates."
           />
-          <div className="mt-12">
+          <div className="mt-8 sm:mt-12">
             <FaqAccordion items={FAQS} />
           </div>
         </section>

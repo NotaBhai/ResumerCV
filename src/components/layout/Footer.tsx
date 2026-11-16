@@ -55,10 +55,10 @@ export default function Footer() {
       </div>
 
       {/* Main footer */}
-      <div className="mx-auto w-full max-w-7xl px-4 py-12 lg:px-12 lg:py-16">
-        <div className="grid grid-cols-2 gap-10 md:grid-cols-12 md:gap-8">
+      <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:py-12 lg:px-12 lg:py-16">
+        <div className="grid grid-cols-1 gap-8 min-[420px]:grid-cols-2 md:grid-cols-12 md:gap-8">
           {/* Brand */}
-          <div className="col-span-2 md:col-span-4">
+          <div className="col-span-1 min-[420px]:col-span-2 md:col-span-4">
             <Logo size="lg" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-gray-600">
               Resumer.cv is a free, privacy-first resume builder and parser. Create an ATS-friendly,
@@ -108,7 +108,7 @@ export default function Footer() {
           </nav>
 
           {/* Popular templates */}
-          <nav aria-label="Popular resume templates" className="col-span-2 md:col-span-4">
+          <nav aria-label="Popular resume templates" className="col-span-1 min-[420px]:col-span-2 md:col-span-4">
             <h2 className="text-xs font-bold uppercase tracking-wider text-gray-900">Popular Resume Templates</h2>
             <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
               {popularTemplates.map((template) => (
@@ -135,7 +135,7 @@ export default function Footer() {
 
       {/* Bottom bar */}
       <div className="border-t border-gray-100 bg-gray-50">
-        <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-gray-500 sm:flex-row lg:px-12">
+        <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-center text-xs text-gray-500 sm:flex-row sm:text-left lg:px-12">
           <p className="text-center sm:text-left">
             &copy; {year} Resumer.cv — Free Resume Builder & ATS Parser. All rights reserved.
           </p>

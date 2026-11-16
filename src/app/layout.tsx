@@ -56,9 +56,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="bg-gray-50 text-slate-900 min-h-screen flex flex-col">
+      <body className="bg-gray-50 text-slate-900 min-h-screen flex flex-col overflow-x-hidden">
         <Header />
-        <main className="flex-grow">{children}</main>
+        <main className="flex-grow w-full max-w-full overflow-x-hidden">{children}</main>
         <Footer />
       </body>
     </html>

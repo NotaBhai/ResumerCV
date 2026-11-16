@@ -18,8 +18,8 @@ export function SectionHeading({
       {eyebrow && (
         <p className="mb-3 text-xs font-bold uppercase tracking-widest text-blue-600">{eyebrow}</p>
       )}
-      <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">{title}</h2>
-      {intro && <p className="mt-4 text-lg leading-relaxed text-gray-600">{intro}</p>}
+      <h2 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-4xl">{title}</h2>
+      {intro && <p className="mt-4 text-base leading-relaxed text-gray-600 sm:text-lg">{intro}</p>}
     </div>
   );
 }
@@ -78,9 +78,9 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
   return (
     <div className="mx-auto max-w-3xl divide-y divide-gray-200 rounded-2xl border border-gray-200 bg-white">
       {items.map((item) => (
-        <details key={item.question} className="group px-6 py-5 open:bg-gray-50/60">
+        <details key={item.question} className="group px-4 py-4 open:bg-gray-50/60 sm:px-6 sm:py-5">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left">
-            <h3 className="text-base font-bold text-gray-900">{item.question}</h3>
+            <h3 className="break-anywhere text-sm font-bold text-gray-900 sm:text-base">{item.question}</h3>
             <span className="shrink-0 text-gray-400 transition-transform group-open:rotate-45" aria-hidden="true">
               +
             </span>
@@ -129,8 +129,8 @@ export function TopicClusterLinks({
 /* ------------------------------------------------------------------ */
 export function TrustStrip({ points }: { points: { title: string; copy: string }[] }) {
   return (
-    <div className="rounded-2xl border border-emerald-100 bg-emerald-50/60 px-6 py-8">
-      <h2 className="mb-6 text-center text-xl font-bold text-gray-900">
+    <div className="rounded-2xl border border-emerald-100 bg-emerald-50/60 px-4 py-6 sm:px-6 sm:py-8">
+      <h2 className="mb-6 text-center text-lg font-bold text-gray-900 sm:text-xl">
         Built on modern hiring & ATS standards
       </h2>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">

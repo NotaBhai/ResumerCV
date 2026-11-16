@@ -1,6 +1,16 @@
 'use client';
 import React, { useRef, useState, useEffect, useCallback } from 'react';
-import { Upload, Loader2, RotateCcw, FileText, CheckCircle2, AlertTriangle } from 'lucide-react';
+import {
+  Upload,
+  Loader2,
+  RotateCcw,
+  FileText,
+  CheckCircle2,
+  AlertTriangle,
+  PencilLine,
+  Eye,
+  Download,
+} from 'lucide-react';
 import ResumeForm from '@/components/builder/ResumeForm';
 import ResumePreview from '@/components/builder/ResumePreview';
 import TemplateSelector from '@/components/features/TemplateSelector';
@@ -11,6 +21,8 @@ import { parseResumeFromPdf } from '@/lib/pdf-parser';
 // Deep-clone so in-place edits in the form never mutate shared constants.
 const clone = (d: ResumeData): ResumeData => JSON.parse(JSON.stringify(d));
 
+type MobileView = 'edit' | 'preview';
+
 export default function ResumeWorkspace() {
   const [resumeData, setResumeData] = useState<ResumeData>(() => clone(demoResume));
   const [isParsing, setIsParsing] = useState(false);
@@ -18,6 +30,9 @@ export default function ResumeWorkspace() {
   const [isDragging, setIsDragging] = useState(false);
   const [importBanner, setImportBanner] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  // Mobile/tablet view switcher: the editor and the A4 preview are stacked
+  // at <lg, so users toggle between them instead of seeing squished columns.
+  const [mobileView, setMobileView] = useState<MobileView>('edit');
   const fileInputRef = useRef<HTMLInputElement>(null);
   const dropRef = useRef<HTMLDivElement>(null);
 
@@ -91,32 +106,40 @@ export default function ResumeWorkspace() {
   return (
     <div id="resume-workspace" className="h-full w-full overflow-hidden bg-gray-50 flex flex-col rounded-xl border border-gray-200">
       {/* Toolbar */}
-      <div data-print-hide className="h-auto md:h-16 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3 bg-white shrink-0 z-10 shadow-sm">
-        <div className="flex items-center gap-3">
-          <h2 className="text-base sm:text-lg font-bold text-gray-800">Resume Workspace</h2>
-          <span className="hidden sm:inline text-xs bg-gray-100 text-gray-500 px-2 py-1 rounded font-medium">100% in your browser</span>
+      <div
+        data-print-hide
+        className="z-10 flex h-auto shrink-0 flex-wrap items-center justify-between gap-2 border-b border-gray-200 bg-white px-3 py-3 shadow-sm sm:px-4 md:h-16 md:px-6"
+      >
+        <div className="flex min-w-0 items-center gap-3">
+          <h2 className="truncate text-base font-bold text-gray-800 sm:text-lg">Resume Workspace</h2>
+          <span className="hidden shrink-0 rounded bg-gray-100 px-2 py-1 text-xs font-medium text-gray-500 sm:inline">
+            100% in your browser
+          </span>
         </div>
-        <div className="flex flex-wrap gap-2 items-center">
+        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
           <button
             type="button"
             onClick={() => setShowDropzone((s) => !s)}
-            className="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 transition text-white px-3 sm:px-4 py-2 rounded font-bold shadow-sm text-sm"
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded bg-emerald-600 px-3 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 sm:flex-none sm:px-4"
           >
-            <Upload size={16} />
+            <Upload size={16} className="shrink-0" />
             Upload PDF to Auto-Build
           </button>
           <button
             type="button"
             onClick={handleClear}
-            className="inline-flex items-center gap-1.5 bg-white border border-gray-300 hover:bg-gray-50 transition text-gray-700 px-3 py-2 rounded font-semibold shadow-sm text-sm"
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded border border-gray-300 bg-white px-3 py-2 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50"
           >
-            <RotateCcw size={15} />
+            <RotateCcw size={15} className="shrink-0" />
             Clear
           </button>
-          <TemplateSelector onSelect={loadTemplate} />
+          <div className="min-w-0 max-w-full flex-1 sm:flex-none">
+            <TemplateSelector onSelect={loadTemplate} />
+          </div>
           <button
+            type="button"
             onClick={handleDownload}
-            className="bg-blue-600 hover:bg-blue-700 transition text-white px-4 sm:px-5 py-2 rounded font-bold shadow-sm text-sm"
+            className="hidden shrink-0 rounded bg-blue-600 px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 sm:inline-flex sm:px-5"
           >
             Download PDF
           </button>
@@ -127,8 +150,8 @@ export default function ResumeWorkspace() {
       {importBanner && (
         <div data-print-hide className="flex items-start gap-2 bg-emerald-50 border-b border-emerald-200 px-4 sm:px-6 py-2 text-sm text-emerald-800">
           <CheckCircle2 size={18} className="mt-0.5 shrink-0" />
-          <p className="flex-1">{importBanner}</p>
-          <button onClick={() => setImportBanner(null)} className="text-emerald-600 hover:text-emerald-800 font-bold" aria-label="Dismiss">
+          <p className="flex-1 break-anywhere">{importBanner}</p>
+          <button onClick={() => setImportBanner(null)} className="shrink-0 text-emerald-600 hover:text-emerald-800 font-bold" aria-label="Dismiss">
             ×
           </button>
         </div>
@@ -138,8 +161,8 @@ export default function ResumeWorkspace() {
       {errorMsg && (
         <div data-print-hide className="flex items-start gap-2 bg-amber-50 border-b border-amber-200 px-4 sm:px-6 py-2 text-sm text-amber-800">
           <AlertTriangle size={18} className="mt-0.5 shrink-0" />
-          <p className="flex-1">{errorMsg}</p>
-          <button onClick={() => setErrorMsg(null)} className="text-amber-600 hover:text-amber-800 font-bold" aria-label="Dismiss">
+          <p className="flex-1 break-anywhere">{errorMsg}</p>
+          <button onClick={() => setErrorMsg(null)} className="shrink-0 text-amber-600 hover:text-amber-800 font-bold" aria-label="Dismiss">
             ×
           </button>
         </div>
@@ -157,7 +180,7 @@ export default function ResumeWorkspace() {
           onDragLeave={() => setIsDragging(false)}
           onDrop={onDrop}
           onClick={() => !isParsing && fileInputRef.current?.click()}
-          className={`m-4 cursor-pointer rounded-xl border-2 border-dashed p-6 text-center transition-colors ${
+          className={`mx-2 my-3 cursor-pointer rounded-xl border-2 border-dashed p-5 text-center transition-colors sm:mx-4 sm:my-4 sm:p-6 ${
             isDragging ? 'border-emerald-500 bg-emerald-50' : 'border-gray-300 bg-white hover:border-emerald-400 hover:bg-emerald-50/40'
           }`}
         >
@@ -178,14 +201,77 @@ export default function ResumeWorkspace() {
         </div>
       )}
 
-      <div id="resume-grid" className="grid grid-cols-1 md:grid-cols-6 h-[1400px] md:h-[calc(100vh-var(--top-nav-bar-height)-4rem)]">
-        <div data-print-hide className="col-span-3 h-full overflow-y-auto scrollbar-thin scrollbar-track-gray-100 scrollbar-thumb-gray-300 flex justify-center md:justify-end pb-10">
+      {/* Mobile / tablet view switcher — hidden once the desktop split kicks in */}
+      <div
+        data-print-hide
+        role="tablist"
+        aria-label="Resume builder view"
+        className="flex shrink-0 items-center gap-1 border-b border-gray-200 bg-white p-2 lg:hidden"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mobileView === 'edit'}
+          onClick={() => setMobileView('edit')}
+          className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-md px-3 py-2.5 text-sm font-bold transition-colors ${
+            mobileView === 'edit' ? 'bg-blue-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gray-100'
+          }`}
+        >
+          <PencilLine size={16} aria-hidden="true" />
+          Edit Resume
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mobileView === 'preview'}
+          onClick={() => setMobileView('preview')}
+          className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-md px-3 py-2.5 text-sm font-bold transition-colors ${
+            mobileView === 'preview' ? 'bg-blue-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gray-100'
+          }`}
+        >
+          <Eye size={16} aria-hidden="true" />
+          Live Preview
+        </button>
+      </div>
+
+      <div
+        id="resume-grid"
+        className="grid w-full max-w-full grid-cols-1 lg:h-[calc(100vh-var(--top-nav-bar-height)-4rem)] lg:grid-cols-2"
+      >
+        {/* Editor column */}
+        <div
+          data-print-hide
+          className={`h-full min-w-0 justify-center overflow-y-auto pb-10 scrollbar-thin scrollbar-track-gray-100 scrollbar-thumb-gray-300 lg:flex lg:justify-end ${
+            mobileView === 'edit' ? 'flex' : 'hidden'
+          }`}
+        >
           <ResumeForm data={resumeData} onChange={setResumeData} />
         </div>
 
-        <div id="resume-preview-column" className="col-span-3 h-full overflow-y-auto scrollbar-thin scrollbar-track-gray-100 scrollbar-thumb-gray-300 relative flex justify-center md:justify-start border-l-2 border-gray-200">
+        {/* Live preview column */}
+        <div
+          id="resume-preview-column"
+          className={`relative h-full min-w-0 justify-center overflow-y-auto scrollbar-thin scrollbar-track-gray-100 scrollbar-thumb-gray-300 lg:flex lg:justify-start lg:border-l-2 lg:border-gray-200 ${
+            mobileView === 'preview' ? 'flex' : 'hidden'
+          }`}
+        >
           <ResumePreview data={resumeData} />
         </div>
+      </div>
+
+      {/* Sticky download bar — phones only, since the toolbar button is hidden there */}
+      <div
+        data-print-hide
+        className="sticky bottom-0 z-10 shrink-0 border-t border-gray-200 bg-white/95 p-3 backdrop-blur sm:hidden"
+      >
+        <button
+          type="button"
+          onClick={handleDownload}
+          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-3 text-base font-bold text-white shadow-md transition hover:bg-blue-700"
+        >
+          <Download size={18} aria-hidden="true" />
+          Download PDF
+        </button>
       </div>
     </div>
   );

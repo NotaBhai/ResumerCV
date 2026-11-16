@@ -162,24 +162,24 @@ export default function FreeResumeBuilderPage() {
 
       {/* ABOVE THE FOLD — tool stays first and fast */}
       <section className="border-b border-gray-200 bg-gray-50">
-        <div className="mx-auto max-w-7xl px-4 pt-8 pb-4">
+        <div className="mx-auto max-w-7xl px-3 pb-4 pt-6 sm:px-4 sm:pt-8">
           <div data-print-hide className="mb-5 max-w-3xl">
-            <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+            <h1 className="text-2xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
               Free Resume Builder: Build a Job-Winning Resume Online
             </h1>
-            <p className="mt-3 text-lg leading-relaxed text-gray-600">
+            <p className="mt-3 text-base leading-relaxed text-gray-600 sm:text-lg">
               Upload your old PDF and convert it to a modern, ATS-friendly resume in seconds — or
               build from scratch. No watermark, no sign-up, and an instant PDF download when you are done.
             </p>
           </div>
         </div>
-        <div className="mx-auto max-w-7xl px-4 pb-8">
+        <div className="mx-auto max-w-7xl px-2 pb-8 sm:px-4">
           <ResumeWorkspace />
         </div>
       </section>
 
       {/* SEO CONTENT BELOW THE TOOL */}
-      <div data-print-hide className="mx-auto max-w-7xl space-y-20 px-4 py-20">
+      <div data-print-hide className="mx-auto max-w-7xl space-y-14 px-4 py-14 sm:space-y-20 sm:py-20">
         <section>
           <SectionHeading
             eyebrow="How it works"

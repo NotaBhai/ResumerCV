@@ -8,9 +8,35 @@
   --resume-padding: 1.5rem;
 }
 
+/* -------------------------------------------------------------------------- */
+/*  BASE — hard stop for horizontal scrolling on small viewports              */
+/* -------------------------------------------------------------------------- */
+html {
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
   padding: 0;
+  overflow-x: hidden;
+  max-width: 100%;
+  /* Long unbroken strings (URLs, emails, keywords) must never widen the page. */
+  overflow-wrap: break-word;
+}
+
+/* Media can never exceed its container on narrow screens. */
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+/* Utility: allow aggressive breaking inside cards, keyword pills and text
+   blocks that receive user-generated content. */
+.break-anywhere {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -62,6 +88,7 @@ body {
   #resume-workspace,
   #resume-grid,
   #resume-print-wrapper,
+  #resume-scale-frame,
   #resume-preview-column,
   #resume-preview-column > div {
     display: block !important;
@@ -87,6 +114,9 @@ body {
      sheet renders at true 1:1 A4 size starting at the top-left of page 1. */
   #resume-sheet {
     display: block !important;
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
     transform: none !important;
     transform-origin: top left !important;
     width: 210mm !important;

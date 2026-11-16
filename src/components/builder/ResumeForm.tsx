@@ -2,8 +2,28 @@
 import React from 'react';
 import { Plus, Trash2 } from 'lucide-react';
 
-export default function ResumeForm({ data, onChange }: { data: any, onChange: (d: any) => void }) {
-  
+const inputBase =
+  'mt-1 px-3 py-2 block w-full rounded-md border border-gray-300 text-gray-900 shadow-sm outline-none font-normal text-base focus:border-blue-500';
+const basicInput = `${inputBase} focus:ring-1 focus:ring-blue-500`;
+const objectiveInput = `${basicInput} resize-none min-h-[80px]`;
+
+const COLORS = [
+  '#000000',
+  '#f87171',
+  '#ef4444',
+  '#fb923c',
+  '#f97316',
+  '#fbbf24',
+  '#f59e0b',
+  '#22c55e',
+  '#15803d',
+  '#38bdf8',
+  '#0ea5e9',
+  '#818cf8',
+  '#6366f1',
+];
+
+export default function ResumeForm({ data, onChange }: { data: any; onChange: (d: any) => void }) {
   const handleBasics = (field: string, val: string) => {
     onChange({ ...data, basics: { ...data.basics, [field]: val } });
   };
@@ -31,10 +51,10 @@ export default function ResumeForm({ data, onChange }: { data: any, onChange: (d
     newExp[index][field] = val;
     onChange({ ...data, experience: newExp });
   };
-  
+
   const removeExperience = (index: number) => {
-     const newExp = data.experience.filter((_:any, i:number) => i !== index);
-     onChange({ ...data, experience: newExp });
+    const newExp = data.experience.filter((_: any, i: number) => i !== index);
+    onChange({ ...data, experience: newExp });
   };
 
   const addEducation = () => {
@@ -47,107 +67,244 @@ export default function ResumeForm({ data, onChange }: { data: any, onChange: (d
     newEdu[index][field] = val;
     onChange({ ...data, education: newEdu });
   };
-  
+
   const removeEducation = (index: number) => {
-     const newEdu = data.education.filter((_:any, i:number) => i !== index);
-     onChange({ ...data, education: newEdu });
+    const newEdu = data.education.filter((_: any, i: number) => i !== index);
+    onChange({ ...data, education: newEdu });
   };
 
-  const colors = ['#000000', '#f87171', '#ef4444', '#fb923c', '#f97316', '#fbbf24', '#f59e0b', '#22c55e', '#15803d', '#38bdf8', '#0ea5e9', '#818cf8', '#6366f1'];
+  const sectionClass =
+    'flex flex-col gap-3 rounded-md bg-white p-4 pt-4 shadow transition-opacity duration-200 sm:p-6 sm:pt-4';
+  const sectionTitleClass =
+    'block w-full border-b border-transparent text-lg font-semibold tracking-wide text-gray-900 outline-none bg-transparent';
+  const entryGridClass =
+    'relative mt-4 grid grid-cols-1 gap-3 border-l-2 border-gray-200 py-2 pl-3 sm:grid-cols-6 sm:pl-4';
+  const deleteBtnClass = 'absolute -left-[9px] top-4 bg-white text-gray-400 hover:text-red-500';
 
   return (
-    <div className="flex flex-col gap-8 w-full max-w-2xl p-[var(--resume-padding)]">
-      
+    <div className="flex w-full max-w-2xl flex-col gap-6 px-2 py-4 sm:gap-8 sm:px-4 lg:p-[var(--resume-padding)]">
       {/* 1. Basics Section */}
-      <section className="flex flex-col gap-3 rounded-md bg-white p-6 pt-4 shadow transition-opacity duration-200">
-        <div className="grid grid-cols-6 gap-3">
-          <label className="text-base font-medium text-gray-700 col-span-full">
+      <section className={sectionClass}>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-6">
+          <label className="text-base font-medium text-gray-700 sm:col-span-full">
             Name
-            <input type="text" placeholder="Alex Morgan" className="mt-1 px-3 py-2 block w-full rounded-md border border-gray-300 text-gray-900 shadow-sm outline-none font-normal text-base focus:ring-1 focus:ring-blue-500 focus:border-blue-500" value={data.basics?.name || ''} onChange={(e)=>handleBasics('name', e.target.value)} />
+            <input
+              type="text"
+              placeholder="Alex Morgan"
+              className={basicInput}
+              value={data.basics?.name || ''}
+              onChange={(e) => handleBasics('name', e.target.value)}
+            />
           </label>
-          <label className="text-base font-medium text-gray-700 col-span-full">
+          <label className="text-base font-medium text-gray-700 sm:col-span-full">
             Objective
-            <textarea placeholder="Results-driven engineer with 8+ years of experience building scalable systems and leading teams." className="mt-1 px-3 py-2 block w-full rounded-md border border-gray-300 text-gray-900 shadow-sm outline-none font-normal text-base resize-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 min-h-[80px]" value={data.basics?.objective || ''} onChange={(e)=>handleBasics('objective', e.target.value)} />
+            <textarea
+              placeholder="Results-driven engineer with 8+ years of experience building scalable systems and leading teams."
+              className={objectiveInput}
+              value={data.basics?.objective || ''}
+              onChange={(e) => handleBasics('objective', e.target.value)}
+            />
           </label>
-          <label className="text-base font-medium text-gray-700 col-span-4">
+          <label className="text-base font-medium text-gray-700 sm:col-span-4">
             Email
-            <input type="text" placeholder="alex.morgan@example.com" className="mt-1 px-3 py-2 block w-full rounded-md border border-gray-300 text-gray-900 shadow-sm outline-none font-normal text-base focus:ring-1 focus:ring-blue-500 focus:border-blue-500" value={data.basics?.email || ''} onChange={(e)=>handleBasics('email', e.target.value)} />
+            <input
+              type="text"
+              placeholder="alex.morgan@example.com"
+              className={basicInput}
+              value={data.basics?.email || ''}
+              onChange={(e) => handleBasics('email', e.target.value)}
+            />
           </label>
-          <label className="text-base font-medium text-gray-700 col-span-2">
+          <label className="text-base font-medium text-gray-700 sm:col-span-2">
             Phone
-            <input type="text" placeholder="(415) 555-0182" className="mt-1 px-3 py-2 block w-full rounded-md border border-gray-300 text-gray-900 shadow-sm outline-none font-normal text-base focus:ring-1 focus:ring-blue-500 focus:border-blue-500" value={data.basics?.phone || ''} onChange={(e)=>handleBasics('phone', e.target.value)} />
+            <input
+              type="text"
+              placeholder="(415) 555-0182"
+              className={basicInput}
+              value={data.basics?.phone || ''}
+              onChange={(e) => handleBasics('phone', e.target.value)}
+            />
           </label>
-          <label className="text-base font-medium text-gray-700 col-span-4">
+          <label className="text-base font-medium text-gray-700 sm:col-span-4">
             Website
-            <input type="text" placeholder="linkedin.com/in/alexmorgan" className="mt-1 px-3 py-2 block w-full rounded-md border border-gray-300 text-gray-900 shadow-sm outline-none font-normal text-base focus:ring-1 focus:ring-blue-500 focus:border-blue-500" value={data.basics?.website || ''} onChange={(e)=>handleBasics('website', e.target.value)} />
+            <input
+              type="text"
+              placeholder="linkedin.com/in/alexmorgan"
+              className={basicInput}
+              value={data.basics?.website || ''}
+              onChange={(e) => handleBasics('website', e.target.value)}
+            />
           </label>
-          <label className="text-base font-medium text-gray-700 col-span-2">
+          <label className="text-base font-medium text-gray-700 sm:col-span-2">
             Location
-            <input type="text" placeholder="San Francisco, CA" className="mt-1 px-3 py-2 block w-full rounded-md border border-gray-300 text-gray-900 shadow-sm outline-none font-normal text-base focus:ring-1 focus:ring-blue-500 focus:border-blue-500" value={data.basics?.location || ''} onChange={(e)=>handleBasics('location', e.target.value)} />
+            <input
+              type="text"
+              placeholder="San Francisco, CA"
+              className={basicInput}
+              value={data.basics?.location || ''}
+              onChange={(e) => handleBasics('location', e.target.value)}
+            />
           </label>
         </div>
       </section>
 
       {/* 2. Work Experience Section */}
-      <section className="flex flex-col gap-3 rounded-md bg-white p-6 pt-4 shadow transition-opacity duration-200 pb-6">
+      <section className={sectionClass}>
         <div className="flex items-center justify-between gap-4">
           <div className="flex grow items-center gap-2">
-            <span className="block w-full border-b border-transparent text-lg font-semibold tracking-wide text-gray-900 outline-none bg-transparent">WORK EXPERIENCE</span>
+            <span className={sectionTitleClass}>WORK EXPERIENCE</span>
           </div>
         </div>
-        
+
         {data.experience?.map((exp: any, index: number) => (
-           <div key={index} className="relative grid grid-cols-6 gap-3 mt-4 border-l-2 border-gray-200 pl-4 py-2">
-             <label className="text-base font-medium text-gray-700 col-span-full">Company<input type="text" placeholder="Northwind Cloud" className="mt-1 px-3 py-2 block w-full rounded-md border border-gray-300 text-gray-900 shadow-sm outline-none font-normal text-base focus:border-blue-500" value={exp.company || ''} onChange={e => updateExperience(index, 'company', e.target.value)}/></label>
-             <label className="text-base font-medium text-gray-700 col-span-4">Job Title<input type="text" placeholder="Senior Software Engineer" className="mt-1 px-3 py-2 block w-full rounded-md border border-gray-300 text-gray-900 shadow-sm outline-none font-normal text-base focus:border-blue-500" value={exp.position || ''} onChange={e => updateExperience(index, 'position', e.target.value)}/></label>
-             <label className="text-base font-medium text-gray-700 col-span-2">Date<input type="text" placeholder="Mar 2021 - Present" className="mt-1 px-3 py-2 block w-full rounded-md border border-gray-300 text-gray-900 shadow-sm outline-none font-normal text-base focus:border-blue-500" value={exp.date || ''} onChange={e => updateExperience(index, 'date', e.target.value)}/></label>
-             <label className="text-base font-medium text-gray-700 col-span-full">Description
-               <textarea placeholder="- Architected a platform serving 1.5M+ users with 99.95% uptime." className="mt-1 px-3 py-2 block w-full rounded-md border border-gray-300 text-gray-900 shadow-sm outline-none font-normal text-base focus:border-blue-500 min-h-[100px]" value={exp.description || ''} onChange={e => updateExperience(index, 'description', e.target.value)} />
-             </label>
-             <button onClick={() => removeExperience(index)} className="absolute -left-[9px] top-4 bg-white text-gray-400 hover:text-red-500"><Trash2 size={16}/></button>
-           </div>
+          <div key={index} className={entryGridClass}>
+            <label className="text-base font-medium text-gray-700 sm:col-span-full">
+              Company
+              <input
+                type="text"
+                placeholder="Northwind Cloud"
+                className={inputBase}
+                value={exp.company || ''}
+                onChange={(e) => updateExperience(index, 'company', e.target.value)}
+              />
+            </label>
+            <label className="text-base font-medium text-gray-700 sm:col-span-4">
+              Job Title
+              <input
+                type="text"
+                placeholder="Senior Software Engineer"
+                className={inputBase}
+                value={exp.position || ''}
+                onChange={(e) => updateExperience(index, 'position', e.target.value)}
+              />
+            </label>
+            <label className="text-base font-medium text-gray-700 sm:col-span-2">
+              Date
+              <input
+                type="text"
+                placeholder="Mar 2021 - Present"
+                className={inputBase}
+                value={exp.date || ''}
+                onChange={(e) => updateExperience(index, 'date', e.target.value)}
+              />
+            </label>
+            <label className="text-base font-medium text-gray-700 sm:col-span-full">
+              Description
+              <textarea
+                placeholder="- Architected a platform serving 1.5M+ users with 99.95% uptime."
+                className={`${inputBase} min-h-[100px]`}
+                value={exp.description || ''}
+                onChange={(e) => updateExperience(index, 'description', e.target.value)}
+              />
+            </label>
+            <button
+              type="button"
+              onClick={() => removeExperience(index)}
+              className={deleteBtnClass}
+              aria-label="Remove this job"
+            >
+              <Trash2 size={16} />
+            </button>
+          </div>
         ))}
-        
+
         <div className="mt-4 flex justify-end">
-          <button type="button" onClick={addExperience} className="flex items-center rounded-md bg-white py-2 pl-3 pr-4 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50"><Plus size={18} className="mr-1 text-gray-400"/>Add Job</button>
+          <button
+            type="button"
+            onClick={addExperience}
+            className="flex items-center rounded-md bg-white py-2 pl-3 pr-4 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50"
+          >
+            <Plus size={18} className="mr-1 text-gray-400" />
+            Add Job
+          </button>
         </div>
       </section>
 
       {/* 3. Education Section */}
-      <section className="flex flex-col gap-3 rounded-md bg-white p-6 pt-4 shadow transition-opacity duration-200 pb-6">
+      <section className={sectionClass}>
         <div className="flex items-center justify-between gap-4">
           <div className="flex grow items-center gap-2">
-            <span className="block w-full border-b border-transparent text-lg font-semibold tracking-wide text-gray-900 outline-none bg-transparent">EDUCATION</span>
+            <span className={sectionTitleClass}>EDUCATION</span>
           </div>
         </div>
-        
+
         {data.education?.map((edu: any, index: number) => (
-           <div key={index} className="relative grid grid-cols-6 gap-3 mt-4 border-l-2 border-gray-200 pl-4 py-2">
-             <label className="text-base font-medium text-gray-700 col-span-4">School<input type="text" placeholder="Cornell University" className="mt-1 px-3 py-2 block w-full rounded-md border border-gray-300 text-gray-900 shadow-sm outline-none font-normal text-base focus:border-blue-500" value={edu.school || ''} onChange={e => updateEducation(index, 'school', e.target.value)}/></label>
-             <label className="text-base font-medium text-gray-700 col-span-2">Date<input type="text" placeholder="May 2018" className="mt-1 px-3 py-2 block w-full rounded-md border border-gray-300 text-gray-900 shadow-sm outline-none font-normal text-base focus:border-blue-500" value={edu.date || ''} onChange={e => updateEducation(index, 'date', e.target.value)}/></label>
-             <label className="text-base font-medium text-gray-700 col-span-4">Degree & Major<input type="text" placeholder="Bachelor of Science in Computer Engineering" className="mt-1 px-3 py-2 block w-full rounded-md border border-gray-300 text-gray-900 shadow-sm outline-none font-normal text-base focus:border-blue-500" value={edu.degree || ''} onChange={e => updateEducation(index, 'degree', e.target.value)}/></label>
-             <label className="text-base font-medium text-gray-700 col-span-2">GPA<input type="text" placeholder="3.81" className="mt-1 px-3 py-2 block w-full rounded-md border border-gray-300 text-gray-900 shadow-sm outline-none font-normal text-base focus:border-blue-500" value={edu.gpa || ''} onChange={e => updateEducation(index, 'gpa', e.target.value)}/></label>
-             <button onClick={() => removeEducation(index)} className="absolute -left-[9px] top-4 bg-white text-gray-400 hover:text-red-500"><Trash2 size={16}/></button>
-           </div>
+          <div key={index} className={entryGridClass}>
+            <label className="text-base font-medium text-gray-700 sm:col-span-4">
+              School
+              <input
+                type="text"
+                placeholder="Cornell University"
+                className={inputBase}
+                value={edu.school || ''}
+                onChange={(e) => updateEducation(index, 'school', e.target.value)}
+              />
+            </label>
+            <label className="text-base font-medium text-gray-700 sm:col-span-2">
+              Date
+              <input
+                type="text"
+                placeholder="May 2018"
+                className={inputBase}
+                value={edu.date || ''}
+                onChange={(e) => updateEducation(index, 'date', e.target.value)}
+              />
+            </label>
+            <label className="text-base font-medium text-gray-700 sm:col-span-4">
+              Degree & Major
+              <input
+                type="text"
+                placeholder="Bachelor of Science in Computer Engineering"
+                className={inputBase}
+                value={edu.degree || ''}
+                onChange={(e) => updateEducation(index, 'degree', e.target.value)}
+              />
+            </label>
+            <label className="text-base font-medium text-gray-700 sm:col-span-2">
+              GPA
+              <input
+                type="text"
+                placeholder="3.81"
+                className={inputBase}
+                value={edu.gpa || ''}
+                onChange={(e) => updateEducation(index, 'gpa', e.target.value)}
+              />
+            </label>
+            <button
+              type="button"
+              onClick={() => removeEducation(index)}
+              className={deleteBtnClass}
+              aria-label="Remove this school"
+            >
+              <Trash2 size={16} />
+            </button>
+          </div>
         ))}
-        
+
         <div className="mt-4 flex justify-end">
-          <button type="button" onClick={addEducation} className="flex items-center rounded-md bg-white py-2 pl-3 pr-4 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50"><Plus size={18} className="mr-1 text-gray-400"/>Add School</button>
+          <button
+            type="button"
+            onClick={addEducation}
+            className="flex items-center rounded-md bg-white py-2 pl-3 pr-4 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50"
+          >
+            <Plus size={18} className="mr-1 text-gray-400" />
+            Add School
+          </button>
         </div>
       </section>
 
       {/* 4. Skills Section */}
-      <section className="flex flex-col gap-3 rounded-md bg-white p-6 pt-4 shadow transition-opacity duration-200">
+      <section className={sectionClass}>
         <div className="flex items-center justify-between gap-4">
           <div className="flex grow items-center gap-2">
-            <span className="block w-full border-b border-transparent text-lg font-semibold tracking-wide text-gray-900 outline-none bg-transparent">SKILLS</span>
+            <span className={sectionTitleClass}>SKILLS</span>
           </div>
         </div>
         <label className="text-base font-medium text-gray-700">
           Skills (comma-separated)
           <textarea
             placeholder="TypeScript, React, Node.js, AWS, Docker"
-            className="mt-1 px-3 py-2 block w-full rounded-md border border-gray-300 text-gray-900 shadow-sm outline-none font-normal text-base focus:border-blue-500 min-h-[80px]"
+            className={`${inputBase} min-h-[80px]`}
             value={Array.isArray(data.skills) ? data.skills.join(', ') : ''}
             onChange={(e) => handleSkills(e.target.value)}
           />
@@ -155,35 +312,44 @@ export default function ResumeForm({ data, onChange }: { data: any, onChange: (d
       </section>
 
       {/* 5. Settings Section */}
-      <section className="flex flex-col gap-3 rounded-md bg-white p-6 pt-4 shadow transition-opacity duration-200">
-         <div className="flex items-center gap-2 mb-4">
-            <h2 className="text-lg font-semibold tracking-wide text-gray-900">Resume Setting</h2>
-         </div>
-         <div>
-            <label className="flex gap-2 text-base font-medium text-gray-700">
-               <span className="w-28">Theme Color</span>
-               {/* Default text color fallback #000000 */}
-               <input type="text" className="w-[5rem] border-b border-gray-300 text-center font-semibold leading-3 outline-none" style={{color: data.settings?.color || '#000000'}} value={data.settings?.color || '#000000'} readOnly/>
-            </label>
-            <div className="mt-2 flex flex-wrap gap-2">
-               {colors.map(c => (
-                  <div key={c} onClick={() => handleSettings('color', c)} className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-md text-sm text-white" style={{backgroundColor: c}}>
-                     {data.settings?.color === c && '✓'}
-                  </div>
-               ))}
-            </div>
-         </div>
+      <section className={sectionClass}>
+        <div className="flex items-center gap-2 mb-4">
+          <h2 className="text-lg font-semibold tracking-wide text-gray-900">Resume Setting</h2>
+        </div>
+        <div>
+          <label className="flex flex-wrap items-center gap-2 text-base font-medium text-gray-700">
+            <span className="w-28">Theme Color</span>
+            <input
+              type="text"
+              className="w-[5rem] border-b border-gray-300 text-center font-semibold leading-3 outline-none"
+              style={{ color: data.settings?.color || '#000000' }}
+              value={data.settings?.color || '#000000'}
+              readOnly
+            />
+          </label>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {COLORS.map((c) => (
+              <div
+                key={c}
+                onClick={() => handleSettings('color', c)}
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-md text-sm text-white"
+                style={{ backgroundColor: c }}
+              >
+                {data.settings?.color === c && '✓'}
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
-      
+
       <div className="mt-4 pb-20">
-         <div className="flex items-center justify-center bg-white border border-dashed border-gray-300 text-gray-400 text-sm rounded-md w-full h-[150px]">
-            <div className="text-center">
-               <p className="font-semibold text-gray-500">Ad Space</p>
-               <p className="text-xs">(AdSense / Affiliate)</p>
-            </div>
-         </div>
+        <div className="flex items-center justify-center bg-white border border-dashed border-gray-300 text-gray-400 text-sm rounded-md w-full h-[150px]">
+          <div className="text-center">
+            <p className="font-semibold text-gray-500">Ad Space</p>
+            <p className="text-xs">(AdSense / Affiliate)</p>
+          </div>
+        </div>
       </div>
-      
     </div>
   );
 }
