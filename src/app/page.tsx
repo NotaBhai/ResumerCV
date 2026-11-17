@@ -33,7 +33,7 @@ const HOME_FAQS = [
   {
     question: 'Is this resume builder really free?',
     answer:
-      'Yes, it is completely free. We monetize the site through standard, non-intrusive ad spaces rather than charging users. You can download your PDF without entering a credit card or creating an account.',
+      'Yes, it is completely free. All features, templates, and ATS optimization tools are available without any hidden fees or subscriptions. You can download your PDF without entering a credit card or creating an account.',
   },
   {
     question: 'What makes a resume ATS friendly?',
