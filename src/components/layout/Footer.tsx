@@ -15,14 +15,14 @@ const popularTemplates = [
 const productLinks = [
   { href: '/free-resume-builder', label: 'Free Resume Builder' },
   { href: '/free-ats-scanner', label: 'ATS Resume Checker' },
+  { href: '/roast-my-resume', label: 'Roast My Resume' },
   { href: '/ats-friendly-resume-templates', label: 'Resume Templates' },
-  { href: '/free-resume-builder', label: 'No Watermark Resume Creator' },
 ];
 
 const resourceLinks = [
   { href: '/#why-resumer', label: 'Why Resumer.cv?' },
   { href: '/#faq', label: 'FAQ' },
-  { href: '/ats-friendly-resume-templates', label: 'ATS-Friendly Formats' },
+  { href: '/roast-my-resume', label: '6-Second Resume Roast' },
   { href: '/free-ats-scanner', label: 'Free ATS Scan' },
 ];
 

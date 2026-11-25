@@ -260,6 +260,11 @@ export default function FreeAtsScannerPage() {
           title="Fix your resume next"
           links={[
             {
+              href: '/roast-my-resume',
+              label: 'Free Resume Roast',
+              copy: 'Get a brutally honest 6-second recruiter critique, cliché scan, and before-and-after bullet rewrites.',
+            },
+            {
               href: '/free-resume-builder',
               label: 'Free Resume Builder',
               copy: 'Rebuild your resume in an ATS-friendly layout and fix formatting issues the scan reveals.',

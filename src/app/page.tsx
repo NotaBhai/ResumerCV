@@ -97,6 +97,12 @@ export default function Home() {
             Check My ATS Score
           </Link>
           <Link
+            href="/roast-my-resume"
+            className="bg-gradient-to-r from-red-600 to-orange-600 text-white px-8 py-4 rounded-lg font-bold text-lg hover:from-red-700 hover:to-orange-700 transition-colors shadow-lg"
+          >
+            Roast My Resume 🔥
+          </Link>
+          <Link
             href="/ats-friendly-resume-templates"
             className="bg-white text-blue-600 border-2 border-blue-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-blue-50 transition-colors"
           >
@@ -149,7 +155,7 @@ export default function Home() {
 
       {/* Core tools cluster links */}
       <section className="mx-auto w-full max-w-6xl px-4 pb-12 sm:pb-16">
-        <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-3">
           <Link
             href="/free-resume-builder"
             className="group rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:border-blue-500 hover:shadow-md sm:p-7"
@@ -160,6 +166,18 @@ export default function Home() {
             </p>
             <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-blue-600">
               Start building <span aria-hidden="true">&rarr;</span>
+            </span>
+          </Link>
+          <Link
+            href="/roast-my-resume"
+            className="group rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:border-orange-500 hover:shadow-md sm:p-7"
+          >
+            <h3 className="mb-2 text-lg font-bold text-gray-900 group-hover:text-orange-600">Free Resume Roast</h3>
+            <p className="text-sm leading-relaxed text-gray-600">
+              Get a brutally honest 6-second recruiter critique, catch cringey buzzwords, and copy instant bullet rewrites.
+            </p>
+            <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-orange-600">
+              Roast my resume <span aria-hidden="true">&rarr;</span>
             </span>
           </Link>
           <Link

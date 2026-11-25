@@ -14,6 +14,17 @@ const nextConfig = {
         destination: '/free-ats-scanner',
         permanent: true,
       },
+      // Resume Roast variant routes -> canonical /roast-my-resume (301)
+      {
+        source: '/resume-roast',
+        destination: '/roast-my-resume',
+        permanent: true,
+      },
+      {
+        source: '/ai-resume-roast',
+        destination: '/roast-my-resume',
+        permanent: true,
+      },
       // Legacy templates index -> keyword-rich URL (301)
       {
         source: '/templates',

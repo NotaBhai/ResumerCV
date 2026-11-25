@@ -105,7 +105,7 @@ export function TopicClusterLinks({
   return (
     <div className="mx-auto max-w-5xl">
       <h2 className="mb-6 text-center text-2xl font-bold text-gray-900">{title}</h2>
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div className={`grid grid-cols-1 gap-6 ${links.length >= 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
         {links.map((link) => (
           <Link
             key={link.href}

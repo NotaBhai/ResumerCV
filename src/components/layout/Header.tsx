@@ -8,6 +8,7 @@ import Logo from './Logo';
 const NAV_LINKS = [
   { href: '/free-resume-builder', label: 'Free Resume Builder' },
   { href: '/free-ats-scanner', label: 'ATS Scanner' },
+  { href: '/roast-my-resume', label: 'Resume Roast' },
   { href: '/ats-friendly-resume-templates', label: 'Templates' },
 ];
 

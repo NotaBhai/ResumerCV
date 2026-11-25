@@ -261,6 +261,11 @@ export default function FreeResumeBuilderPage() {
           title="Related free tools"
           links={[
             {
+              href: '/roast-my-resume',
+              label: 'Free Resume Roast',
+              copy: 'Get an unfiltered 6-second recruiter critique, buzzword audit, and instant bullet rewrites.',
+            },
+            {
               href: '/free-ats-scanner',
               label: 'Free ATS Resume Checker',
               copy: 'Score your resume for keyword match, action verbs, and formatting before you apply.',
