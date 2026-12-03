@@ -280,7 +280,7 @@ export default function AtsFriendlyTemplatesPage() {
         </section>
 
         <TopicClusterLinks
-          title="Build and check your resume"
+          title="Build, roast, and scan your resume"
           links={[
             {
               href: '/free-resume-builder',
@@ -291,6 +291,11 @@ export default function AtsFriendlyTemplatesPage() {
               href: '/free-ats-scanner',
               label: 'Free ATS Resume Checker',
               copy: 'Score your finished resume for keyword match and formatting before you apply.',
+            },
+            {
+              href: '/roast-my-resume',
+              label: 'Free Resume Roast',
+              copy: 'Get a candid 6-second recruiter audit, catch clichés, and upgrade weak bullets.',
             },
           ]}
         />

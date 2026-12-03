@@ -4,7 +4,7 @@ import React, { useRef, useEffect, useState, useCallback } from 'react';
 const A4_WIDTH = 794; // px at 96dpi
 const A4_HEIGHT = 1123;
 
-export default function ResumePreview({ data }: { data: any }) {
+export default function ResumePreview({ data, compact = false }: { data: any; compact?: boolean }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
@@ -66,7 +66,9 @@ export default function ResumePreview({ data }: { data: any }) {
     <div
       id="resume-print-wrapper"
       ref={containerRef}
-      className="flex w-full max-w-full justify-center items-start overflow-hidden px-2 pt-[var(--resume-padding)] pb-20 sm:px-6"
+      className={`flex w-full max-w-full justify-center items-start overflow-hidden px-2 pt-[var(--resume-padding)] ${
+        compact ? 'pb-6' : 'pb-20'
+      } sm:px-6`}
     >
       {/* The frame reserves exactly the scaled footprint, so the 794px sheet
           never forces horizontal scroll on small screens. */}
