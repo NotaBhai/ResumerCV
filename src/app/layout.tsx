@@ -44,6 +44,9 @@ export const metadata: Metadata = {
     description:
       'Build a resume online free with our ATS-friendly resume builder and check your ATS score instantly.',
   },
+  verification: {
+    yandex: '6b742bb33e88ba0b',
+  },
   category: 'business',
 };
 
