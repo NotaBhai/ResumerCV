@@ -4,10 +4,8 @@ import './globals.css';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import CookieConsent from '@/components/layout/CookieConsent';
+import { ADSENSE_CLIENT_ID, HAS_ADSENSE_CLIENT } from '@/lib/adsense';
 import React from 'react';
-
-const ADSENSE_CLIENT_ID = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID?.trim() || '';
-const HAS_ADSENSE_CLIENT = /^ca-pub-\d{10,}$/.test(ADSENSE_CLIENT_ID);
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://resumer.cv'),

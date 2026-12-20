@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import { ADSENSE_CLIENT_ID, HAS_ADSENSE_CLIENT } from '@/lib/adsense';
 
 interface AdSlotProps {
   width?: string;
@@ -10,9 +11,7 @@ interface AdSlotProps {
   format?: 'auto' | 'rectangle' | 'horizontal' | 'vertical';
 }
 
-const ADSENSE_CLIENT_ID = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID?.trim() || '';
 const DEFAULT_AD_SLOT = process.env.NEXT_PUBLIC_ADSENSE_SLOT_DEFAULT?.trim() || '';
-const HAS_VALID_CLIENT = /^ca-pub-\d{10,}$/.test(ADSENSE_CLIENT_ID);
 
 /**
  * Renders a Google AdSense unit when NEXT_PUBLIC_ADSENSE_CLIENT_ID and an
@@ -30,7 +29,7 @@ export default function AdSlot({
   const resolvedSlot = (slot || DEFAULT_AD_SLOT).trim();
 
   useEffect(() => {
-    if (!HAS_VALID_CLIENT || !resolvedSlot || pushedRef.current) return;
+    if (!HAS_ADSENSE_CLIENT || !resolvedSlot || pushedRef.current) return;
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
       pushedRef.current = true;
@@ -39,7 +38,7 @@ export default function AdSlot({
     }
   }, [resolvedSlot]);
 
-  if (!HAS_VALID_CLIENT || !resolvedSlot) {
+  if (!HAS_ADSENSE_CLIENT || !resolvedSlot) {
     return null;
   }
 

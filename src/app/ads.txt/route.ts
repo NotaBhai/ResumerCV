@@ -1,19 +1,15 @@
 import { NextResponse } from 'next/server';
+import { ADSENSE_CLIENT_ID, getAdSensePublisherId } from '@/lib/adsense';
 
 export const dynamic = 'force-dynamic';
 
 /**
- * Serves /ads.txt dynamically from NEXT_PUBLIC_ADSENSE_CLIENT_ID (or ADSENSE_PUBLISHER_ID).
+ * Serves /ads.txt dynamically from NEXT_PUBLIC_ADSENSE_CLIENT_ID (or ADSENSE_PUBLISHER_ID / default).
  * Google AdSense requires: google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
  */
 export function GET() {
-  const rawId = (
-    process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID ||
-    process.env.ADSENSE_PUBLISHER_ID ||
-    ''
-  ).trim();
-
-  const publisherId = rawId.startsWith('ca-') ? rawId.slice(3) : rawId;
+  const rawId = (process.env.ADSENSE_PUBLISHER_ID || ADSENSE_CLIENT_ID || '').trim();
+  const publisherId = getAdSensePublisherId(rawId);
   const isValidPublisher = /^pub-\d{10,}$/.test(publisherId);
 
   const body = isValidPublisher

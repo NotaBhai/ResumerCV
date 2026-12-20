@@ -126,7 +126,7 @@ check(
     : `Found dummy placeholders in: ${placeholderHits.join(', ')}`
 );
 
-// 9. AdSense Publisher ID configuration check (warning only until user adds their ca-pub ID)
+// 9. AdSense Publisher ID configuration check (env var or src/lib/adsense.ts default)
 let envClientId = (process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || '').trim();
 if (!envClientId) {
   for (const envFile of ['.env.local', '.env.production', '.env']) {
@@ -139,9 +139,16 @@ if (!envClientId) {
     }
   }
 }
+if (!envClientId) {
+  const adsenseConfig = readText('src/lib/adsense.ts') || '';
+  const defaultMatch = adsenseConfig.match(/DEFAULT_ADSENSE_CLIENT_ID\s*=\s*['"](ca-pub-\d{10,})['"]/);
+  if (defaultMatch) {
+    envClientId = defaultMatch[1];
+  }
+}
 const hasValidClientId = /^ca-pub-\d{10,}$/.test(envClientId);
 check(
-  'NEXT_PUBLIC_ADSENSE_CLIENT_ID configured',
+  'AdSense Publisher ID configured',
   hasValidClientId,
   hasValidClientId
     ? `Configured (${envClientId})`
