@@ -1,8 +1,13 @@
 import type { Metadata, Viewport } from 'next';
+import Script from 'next/script';
 import './globals.css';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
+import CookieConsent from '@/components/layout/CookieConsent';
 import React from 'react';
+
+const ADSENSE_CLIENT_ID = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID?.trim() || '';
+const HAS_ADSENSE_CLIENT = /^ca-pub-\d{10,}$/.test(ADSENSE_CLIENT_ID);
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://resumer.cv'),
@@ -47,6 +52,13 @@ export const metadata: Metadata = {
   verification: {
     yandex: '6b742bb33e88ba0b',
   },
+  ...(HAS_ADSENSE_CLIENT
+    ? {
+        other: {
+          'google-adsense-account': ADSENSE_CLIENT_ID,
+        },
+      }
+    : {}),
   category: 'business',
 };
 
@@ -60,9 +72,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body className="bg-gray-50 text-slate-900 min-h-screen flex flex-col overflow-x-hidden">
+        {HAS_ADSENSE_CLIENT && (
+          <Script
+            id="google-adsense-script"
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
+            crossOrigin="anonymous"
+            strategy="afterInteractive"
+          />
+        )}
         <Header />
         <main className="flex-grow w-full max-w-full overflow-x-hidden">{children}</main>
         <Footer />
+        <CookieConsent />
       </body>
     </html>
   );

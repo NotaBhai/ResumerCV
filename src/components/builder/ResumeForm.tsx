@@ -1,6 +1,7 @@
 'use client';
 import React from 'react';
 import { Plus, Trash2 } from 'lucide-react';
+import AdSlot from '@/components/ads/AdSlot';
 
 const inputBase =
   'mt-1 px-3 py-2 block w-full rounded-md border border-gray-300 text-gray-900 shadow-sm outline-none font-normal text-base focus:border-blue-500';
@@ -342,13 +343,8 @@ export default function ResumeForm({ data, onChange }: { data: any; onChange: (d
         </div>
       </section>
 
-      <div className="mt-4 pb-20">
-        <div className="flex items-center justify-center bg-white border border-dashed border-gray-300 text-gray-400 text-sm rounded-md w-full h-[150px]">
-          <div className="text-center">
-            <p className="font-semibold text-gray-500">Ad Space</p>
-            <p className="text-xs">(AdSense / Affiliate)</p>
-          </div>
-        </div>
+      <div className="mt-4 pb-20" data-print-hide="true">
+        <AdSlot height="150px" />
       </div>
     </div>
   );

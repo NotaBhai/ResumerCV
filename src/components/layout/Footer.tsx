@@ -2,6 +2,7 @@ import Link from 'next/link';
 import React from 'react';
 import { Mail, ShieldCheck, Download, Sparkles } from 'lucide-react';
 import Logo from './Logo';
+import CookieSettingsButton from './CookieSettingsButton';
 
 const popularTemplates = [
   { id: 'software-engineer', label: 'Software Engineer' },
@@ -22,8 +23,15 @@ const productLinks = [
 const resourceLinks = [
   { href: '/#why-resumer', label: 'Why Resumer.cv?' },
   { href: '/#faq', label: 'FAQ' },
-  { href: '/roast-my-resume', label: '6-Second Resume Roast' },
-  { href: '/free-ats-scanner', label: 'Free ATS Scan' },
+  { href: '/about', label: 'About Us' },
+  { href: '/contact', label: 'Contact Us' },
+];
+
+const legalLinks = [
+  { href: '/privacy-policy', label: 'Privacy Policy' },
+  { href: '/terms-of-service', label: 'Terms of Service' },
+  { href: '/cookie-policy', label: 'Cookie Policy' },
+  { href: '/disclaimer', label: 'Disclaimer' },
 ];
 
 const highlights = [
@@ -58,7 +66,7 @@ export default function Footer() {
       <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:py-12 lg:px-12 lg:py-16">
         <div className="grid grid-cols-1 gap-8 min-[420px]:grid-cols-2 md:grid-cols-12 md:gap-8">
           {/* Brand */}
-          <div className="col-span-1 min-[420px]:col-span-2 md:col-span-4">
+          <div className="col-span-1 min-[420px]:col-span-2 md:col-span-3">
             <Logo size="lg" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-gray-600">
               Resumer.cv is a free, privacy-first resume builder and parser. Create an ATS-friendly,
@@ -93,9 +101,9 @@ export default function Footer() {
             </ul>
           </nav>
 
-          {/* Resources */}
-          <nav aria-label="Resource links" className="md:col-span-2">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-gray-900">Resources</h2>
+          {/* Company & Resources */}
+          <nav aria-label="Company and resource links" className="md:col-span-2">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-gray-900">Company</h2>
             <ul className="mt-4 space-y-3">
               {resourceLinks.map((link) => (
                 <li key={link.label}>
@@ -107,17 +115,34 @@ export default function Footer() {
             </ul>
           </nav>
 
+          {/* Legal */}
+          <nav aria-label="Legal links" className="md:col-span-2">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-gray-900">Legal</h2>
+            <ul className="mt-4 space-y-3">
+              {legalLinks.map((link) => (
+                <li key={link.label}>
+                  <Link href={link.href} className="text-sm text-gray-600 transition-colors hover:text-blue-600">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <CookieSettingsButton className="text-left text-sm text-gray-600 transition-colors hover:text-blue-600" />
+              </li>
+            </ul>
+          </nav>
+
           {/* Popular templates */}
-          <nav aria-label="Popular resume templates" className="col-span-1 min-[420px]:col-span-2 md:col-span-4">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-gray-900">Popular Resume Templates</h2>
-            <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
+          <nav aria-label="Popular resume templates" className="col-span-1 min-[420px]:col-span-2 md:col-span-3">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-gray-900">Popular Templates</h2>
+            <ul className="mt-4 grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
               {popularTemplates.map((template) => (
                 <li key={template.id}>
                   <Link
                     href={`/ats-friendly-resume-templates/${template.id}`}
                     className="text-sm text-gray-600 transition-colors hover:text-blue-600"
                   >
-                    {template.label} Resume
+                    {template.label}
                   </Link>
                 </li>
               ))}
@@ -137,13 +162,19 @@ export default function Footer() {
       <div className="border-t border-gray-100 bg-gray-50">
         <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-center text-xs text-gray-500 sm:flex-row sm:text-left lg:px-12">
           <p className="text-center sm:text-left">
-            &copy; {year} Resumer.cv — Free Resume Builder & ATS Parser. All rights reserved.
+            &copy; {year} Resumer.cv — Free Resume Builder &amp; ATS Parser. All rights reserved.
           </p>
-          <div className="flex items-center gap-4">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-              All systems normal
-            </span>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+            <Link href="/privacy-policy" className="transition-colors hover:text-blue-600">
+              Privacy
+            </Link>
+            <Link href="/terms-of-service" className="transition-colors hover:text-blue-600">
+              Terms
+            </Link>
+            <Link href="/contact" className="transition-colors hover:text-blue-600">
+              Contact
+            </Link>
+            <CookieSettingsButton className="transition-colors hover:text-blue-600" />
             <Link href="/free-resume-builder" className="font-semibold text-gray-600 transition-colors hover:text-blue-600">
               Start building
             </Link>

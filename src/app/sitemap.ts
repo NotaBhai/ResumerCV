@@ -14,6 +14,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/ats-friendly-resume-templates`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
   ];
 
+  // Trust, informational & legal pages required for search & AdSense compliance
+  const trustAndLegalPages: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${baseUrl}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${baseUrl}/privacy-policy`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${baseUrl}/terms-of-service`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${baseUrl}/cookie-policy`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${baseUrl}/disclaimer`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+  ];
+
   // Dynamic role template pages
   const templatePages: MetadataRoute.Sitemap = sampleResumes.map((resume) => ({
     url: `${baseUrl}/ats-friendly-resume-templates/${resume.id}`,
@@ -22,5 +32,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...corePages, ...templatePages];
+  return [...corePages, ...templatePages, ...trustAndLegalPages];
 }

@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { href: '/free-ats-scanner', label: 'ATS Scanner' },
   { href: '/roast-my-resume', label: 'Resume Roast' },
   { href: '/ats-friendly-resume-templates', label: 'Templates' },
+  { href: '/about', label: 'About' },
 ];
 
 export default function Header() {

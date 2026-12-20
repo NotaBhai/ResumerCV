@@ -98,6 +98,24 @@ export function breadcrumbSchema(crumbs: Breadcrumb[]) {
   };
 }
 
+/** Build an Organization node for brand identity and E-E-A-T signals. */
+export function organizationSchema() {
+  return {
+    '@type': 'Organization',
+    name: SITE_NAME,
+    url: SITE_URL,
+    email: 'hello@resumer.cv',
+    description:
+      'Free, privacy-first ATS resume builder, ATS resume scanner, and resume template library that runs directly in the browser.',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      email: 'hello@resumer.cv',
+      contactType: 'customer support',
+      availableLanguage: ['English'],
+    },
+  };
+}
+
 /** Wrap a list of schema nodes into a single @graph document. */
 export function buildSchemaGraph(nodes: object[]) {
   return {
