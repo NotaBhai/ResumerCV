@@ -7,12 +7,12 @@ export const metadata: Metadata = {
   title: 'Cookie Policy',
   description:
     'Understand how Resumer.cv uses browser localStorage for your resume drafts and how advertising cookies from Google AdSense operate.',
-  alternates: { canonical: 'https://resumer.cv/cookie-policy' },
+  alternates: { canonical: 'https://www.resumer.cv/cookie-policy' },
   openGraph: {
     title: 'Cookie Policy | Resumer.cv',
     description:
       'Details on essential browser storage and Google AdSense advertising cookies on Resumer.cv.',
-    url: 'https://resumer.cv/cookie-policy',
+    url: 'https://www.resumer.cv/cookie-policy',
     siteName: 'Resumer.cv',
     type: 'website',
   },
@@ -23,7 +23,7 @@ export default function CookiePolicyPage() {
     {
       '@type': 'WebPage',
       name: 'Cookie Policy — Resumer.cv',
-      url: 'https://resumer.cv/cookie-policy',
+      url: 'https://www.resumer.cv/cookie-policy',
       description: 'Cookie and browser storage policy for Resumer.cv.',
     },
     breadcrumbSchema([

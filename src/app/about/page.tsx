@@ -11,12 +11,12 @@ export const metadata: Metadata = {
   title: 'About Us',
   description:
     'Learn about Resumer.cv — our mission to keep ATS-friendly resume building, PDF parsing, and resume scanning 100% free, privacy-first, and accessible in your browser.',
-  alternates: { canonical: 'https://resumer.cv/about' },
+  alternates: { canonical: 'https://www.resumer.cv/about' },
   openGraph: {
     title: 'About Resumer.cv | Free & Privacy-First Resume Tools',
     description:
       'Learn how Resumer.cv builds free, browser-based ATS resume tools with zero paywalls and zero server-side resume storage.',
-    url: 'https://resumer.cv/about',
+    url: 'https://www.resumer.cv/about',
     siteName: 'Resumer.cv',
     type: 'website',
   },
@@ -28,7 +28,7 @@ export default function AboutPage() {
     {
       '@type': 'AboutPage',
       name: 'About Resumer.cv',
-      url: 'https://resumer.cv/about',
+      url: 'https://www.resumer.cv/about',
       description:
         'Mission, privacy-first browser architecture, ATS methodology, and editorial standards of Resumer.cv.',
     },

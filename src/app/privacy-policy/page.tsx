@@ -7,12 +7,12 @@ export const metadata: Metadata = {
   title: 'Privacy Policy',
   description:
     'Read the Resumer.cv Privacy Policy. Learn how our client-side resume tools protect your data and how Google AdSense advertising cookies work.',
-  alternates: { canonical: 'https://resumer.cv/privacy-policy' },
+  alternates: { canonical: 'https://www.resumer.cv/privacy-policy' },
   openGraph: {
     title: 'Privacy Policy | Resumer.cv',
     description:
       'Privacy Policy for Resumer.cv: local browser resume processing, Google AdSense disclosures, GDPR/CCPA rights, and cookie opt-out options.',
-    url: 'https://resumer.cv/privacy-policy',
+    url: 'https://www.resumer.cv/privacy-policy',
     siteName: 'Resumer.cv',
     type: 'website',
   },
@@ -23,7 +23,7 @@ export default function PrivacyPolicyPage() {
     {
       '@type': 'WebPage',
       name: 'Privacy Policy — Resumer.cv',
-      url: 'https://resumer.cv/privacy-policy',
+      url: 'https://www.resumer.cv/privacy-policy',
       description: 'Privacy Policy and Google AdSense disclosure for Resumer.cv.',
     },
     breadcrumbSchema([
@@ -50,7 +50,7 @@ export default function PrivacyPolicyPage() {
         <p>
           Resumer.cv (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) operates the website{' '}
           <Link href="/" className="font-semibold text-blue-600 hover:underline">
-            https://resumer.cv
+            https://www.resumer.cv
           </Link>
           . We built Resumer.cv so you can create resumes, scan ATS compatibility, and review resume bullets without
           creating an account or uploading your personal work history to our servers.

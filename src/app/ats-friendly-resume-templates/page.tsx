@@ -21,17 +21,17 @@ export const metadata: Metadata = {
   title: { absolute: 'ATS-Friendly Resume Templates | Free Modern CV Formats' },
   description:
     'Download ATS-friendly resume templates free. Modern resume templates, simple CV formats, and resume layouts for freshers. Edit online, no sign-up needed.',
-  alternates: { canonical: 'https://resumer.cv/ats-friendly-resume-templates' },
+  alternates: { canonical: 'https://www.resumer.cv/ats-friendly-resume-templates' },
   openGraph: {
     title: 'ATS-Friendly Resume Templates | Free Modern CV Formats',
     description:
       'Download ATS-friendly resume templates free. Modern resume templates, simple CV formats, and resume layouts for freshers.',
-    url: 'https://resumer.cv/ats-friendly-resume-templates',
+    url: 'https://www.resumer.cv/ats-friendly-resume-templates',
     siteName: 'Resumer.cv',
     type: 'website',
     images: [
       {
-        url: 'https://resumer.cv/opengraph-image',
+        url: 'https://www.resumer.cv/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'Resumer.cv ATS-friendly resume templates',
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: 'ATS-Friendly Resume Templates | Free Modern CV Formats',
     description:
       'Download ATS-friendly resume templates free. Modern resume templates, simple CV formats, and resume layouts for freshers.',
-    images: ['https://resumer.cv/opengraph-image'],
+    images: ['https://www.resumer.cv/opengraph-image'],
   },
 };
 

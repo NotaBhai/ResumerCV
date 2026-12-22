@@ -21,17 +21,17 @@ export const metadata: Metadata = {
   title: { absolute: 'Free ATS Resume Checker | Check Your ATS Score Online' },
   description:
     'Run a free ATS scan on your resume in seconds. Check your ATS score, keyword match, and formatting with our private resume keyword scanner. No sign-up.',
-  alternates: { canonical: 'https://resumer.cv/free-ats-scanner' },
+  alternates: { canonical: 'https://www.resumer.cv/free-ats-scanner' },
   openGraph: {
     title: 'Free ATS Resume Checker | Check Your ATS Score Online',
     description:
       'Run a free ATS scan on your resume in seconds. Check your ATS score, keyword match, and formatting with our private resume keyword scanner.',
-    url: 'https://resumer.cv/free-ats-scanner',
+    url: 'https://www.resumer.cv/free-ats-scanner',
     siteName: 'Resumer.cv',
     type: 'website',
     images: [
       {
-        url: 'https://resumer.cv/opengraph-image',
+        url: 'https://www.resumer.cv/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'Resumer.cv free ATS resume checker',
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: 'Free ATS Resume Checker | Check Your ATS Score Online',
     description:
       'Run a free ATS scan on your resume in seconds. Check your ATS score, keyword match, and formatting with our private scanner.',
-    images: ['https://resumer.cv/opengraph-image'],
+    images: ['https://www.resumer.cv/opengraph-image'],
   },
 };
 
@@ -134,8 +134,6 @@ export default function FreeAtsScannerPage() {
       description:
         'A free, private ATS resume checker that scores keyword match, action verbs, metrics, and length entirely in your browser.',
       path: '/free-ats-scanner',
-      ratingValue: '4.9',
-      ratingCount: '2043',
     }),
     howToSchema({
       name: 'How to check your resume ATS score for free',

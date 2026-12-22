@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next';
 import { sampleResumes } from '@/data/sampleResumes';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://resumer.cv';
+  const baseUrl = 'https://www.resumer.cv';
   const now = new Date();
 
   // Core static pages (priority 1.0 home, 0.9 for core tools)

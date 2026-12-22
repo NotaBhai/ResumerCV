@@ -7,12 +7,12 @@ export const metadata: Metadata = {
   title: 'Disclaimer',
   description:
     'Important disclaimers for Resumer.cv regarding ATS resume scores, career guidance, sample templates, and advertising disclosures.',
-  alternates: { canonical: 'https://resumer.cv/disclaimer' },
+  alternates: { canonical: 'https://www.resumer.cv/disclaimer' },
   openGraph: {
     title: 'Disclaimer | Resumer.cv',
     description:
       'Career, ATS scoring, template, and advertising disclosures for Resumer.cv.',
-    url: 'https://resumer.cv/disclaimer',
+    url: 'https://www.resumer.cv/disclaimer',
     siteName: 'Resumer.cv',
     type: 'website',
   },
@@ -23,7 +23,7 @@ export default function DisclaimerPage() {
     {
       '@type': 'WebPage',
       name: 'Disclaimer — Resumer.cv',
-      url: 'https://resumer.cv/disclaimer',
+      url: 'https://www.resumer.cv/disclaimer',
       description: 'Disclaimer and advertising disclosure for Resumer.cv.',
     },
     breadcrumbSchema([

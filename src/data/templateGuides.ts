@@ -106,7 +106,7 @@ export const templateGuides: Record<string, RoleGuide> = {
           'Only if the project shows a skill your current job did not—like Rust, Kubernetes, or a live tool with real users. Otherwise, use the space for stronger work bullets.',
       },
     ],
-    relatedRoles: ['data-analyst', 'ui-ux-designer', 'fresh-graduate'],
+    relatedRoles: ['data-analyst', 'ui-ux-designer', 'fresh-graduate', 'mechanical-engineer'],
   },
 
   'data-analyst': {
@@ -201,7 +201,7 @@ export const templateGuides: Record<string, RoleGuide> = {
           'Only if you graduated within the last 2 years and your GPA is 3.5 or higher. Otherwise remove it and keep the focus on work impact.',
       },
     ],
-    relatedRoles: ['financial-analyst', 'software-engineer', 'digital-marketer'],
+    relatedRoles: ['financial-analyst', 'software-engineer', 'digital-marketer', 'accountant'],
   },
 
   'digital-marketer': {
@@ -296,7 +296,7 @@ export const templateGuides: Record<string, RoleGuide> = {
           'Yes—especially early in your career. Add current certifications (GA4, Google Ads Search, HubSpot Inbound) in Education or at the end of Skills.',
       },
     ],
-    relatedRoles: ['sales-executive', 'graphic-designer', 'data-analyst'],
+    relatedRoles: ['sales-executive', 'graphic-designer', 'data-analyst', 'ui-ux-designer'],
   },
 
   'project-manager': {
@@ -391,7 +391,7 @@ export const templateGuides: Record<string, RoleGuide> = {
           'Yes. Swap the title in your summary and adjust bullets to highlight either sprint coaching/impediment removal (Scrum Master) or multi-workstream governance (Program Manager).',
       },
     ],
-    relatedRoles: ['software-engineer', 'hr-manager', 'accountant'],
+    relatedRoles: ['software-engineer', 'hr-manager', 'accountant', 'mechanical-engineer'],
   },
 
   'registered-nurse': {
@@ -486,7 +486,7 @@ export const templateGuides: Record<string, RoleGuide> = {
           'No. In the US, UK, Canada, and Australia, hospital HR systems reject or strip photos, and ATS parsers can choke on embedded images.',
       },
     ],
-    relatedRoles: ['customer-support', 'teacher', 'hr-manager'],
+    relatedRoles: ['customer-support', 'teacher', 'hr-manager', 'fresh-graduate'],
   },
 
   'accountant': {
@@ -581,7 +581,7 @@ export const templateGuides: Record<string, RoleGuide> = {
           'Classic Black (#000000) or Navy Blue (#1E3A8A). Finance hiring teams strongly prefer traditional, conservative formatting.',
       },
     ],
-    relatedRoles: ['financial-analyst', 'project-manager', 'hr-manager'],
+    relatedRoles: ['financial-analyst', 'project-manager', 'hr-manager', 'data-analyst'],
   },
 
   'sales-executive': {
@@ -676,7 +676,7 @@ export const templateGuides: Record<string, RoleGuide> = {
           'Yes—use percentages ("135% of quota"), deal size ranges ("$30K–$90K ACV"), or personal bookings rather than confidential private company totals.',
       },
     ],
-    relatedRoles: ['digital-marketer', 'customer-support', 'project-manager'],
+    relatedRoles: ['digital-marketer', 'customer-support', 'project-manager', 'hr-manager'],
   },
 
   'customer-support': {
@@ -771,7 +771,7 @@ export const templateGuides: Record<string, RoleGuide> = {
           'If you are early in your career, yes—focus on high-volume rush handling, conflict de-escalation, and POS accuracy.',
       },
     ],
-    relatedRoles: ['sales-executive', 'registered-nurse', 'fresh-graduate'],
+    relatedRoles: ['sales-executive', 'registered-nurse', 'fresh-graduate', 'teacher'],
   },
 
   'graphic-designer': {
@@ -866,7 +866,7 @@ export const templateGuides: Record<string, RoleGuide> = {
           'Adobe Photoshop, Illustrator, and InDesign plus Figma are standard across agencies and in-house teams; add After Effects or Premiere if you touch motion.',
       },
     ],
-    relatedRoles: ['ui-ux-designer', 'digital-marketer', 'fresh-graduate'],
+    relatedRoles: ['ui-ux-designer', 'digital-marketer', 'fresh-graduate', 'software-engineer'],
   },
 
   'hr-manager': {
@@ -961,7 +961,7 @@ export const templateGuides: Record<string, RoleGuide> = {
           'Describe the process and scale without naming individuals—"Conducted 30+ internal investigations and coached 25 managers on compliant PIP documentation."',
       },
     ],
-    relatedRoles: ['project-manager', 'accountant', 'customer-support'],
+    relatedRoles: ['project-manager', 'accountant', 'customer-support', 'teacher'],
   },
 
   'mechanical-engineer': {
@@ -1056,7 +1056,7 @@ export const templateGuides: Record<string, RoleGuide> = {
           'Yes, especially for MEP, HVAC, facility layout, and legacy manufacturing teams that still maintain 2D DWG drawings.',
       },
     ],
-    relatedRoles: ['project-manager', 'software-engineer', 'fresh-graduate'],
+    relatedRoles: ['project-manager', 'software-engineer', 'fresh-graduate', 'data-analyst'],
   },
 
   'teacher': {
@@ -1151,7 +1151,7 @@ export const templateGuides: Record<string, RoleGuide> = {
           'Yes—principals love teachers willing to advise clubs, robotics, debate, or athletics. Include them as a concise bullet.',
       },
     ],
-    relatedRoles: ['hr-manager', 'registered-nurse', 'customer-support'],
+    relatedRoles: ['hr-manager', 'registered-nurse', 'customer-support', 'fresh-graduate'],
   },
 
   'financial-analyst': {
@@ -1246,7 +1246,7 @@ export const templateGuides: Record<string, RoleGuide> = {
           'Yes—describe anonymized deal scope like "Built DCF and LBO models for 6 mid-market software M&A processes ($25M–$120M EV)."',
       },
     ],
-    relatedRoles: ['accountant', 'data-analyst', 'project-manager'],
+    relatedRoles: ['accountant', 'data-analyst', 'project-manager', 'software-engineer'],
   },
 
   'ui-ux-designer': {
@@ -1341,7 +1341,7 @@ export const templateGuides: Record<string, RoleGuide> = {
           'Keep Figma first. Mention Sketch only if a target company still explicitly lists it.',
       },
     ],
-    relatedRoles: ['graphic-designer', 'software-engineer', 'digital-marketer'],
+    relatedRoles: ['graphic-designer', 'software-engineer', 'digital-marketer', 'fresh-graduate'],
   },
 
   'fresh-graduate': {
@@ -1436,6 +1436,6 @@ export const templateGuides: Record<string, RoleGuide> = {
           'Simply leave GPA off the resume (or list only your Major GPA if that is 3.3+). Focus all your space on internships, projects, and practical skills.',
       },
     ],
-    relatedRoles: ['software-engineer', 'data-analyst', 'digital-marketer'],
+    relatedRoles: ['software-engineer', 'data-analyst', 'digital-marketer', 'ui-ux-designer'],
   },
 };

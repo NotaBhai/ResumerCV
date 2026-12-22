@@ -21,17 +21,17 @@ export const metadata: Metadata = {
   title: { absolute: 'Free Resume Builder | ATS-Friendly Online Resume Maker' },
   description:
     'Upload your old PDF resume and convert it to a modern, ATS-friendly resume in seconds. Free, no watermark, no sign-up, instant PDF download.',
-  alternates: { canonical: 'https://resumer.cv/free-resume-builder' },
+  alternates: { canonical: 'https://www.resumer.cv/free-resume-builder' },
   openGraph: {
     title: 'Free Resume Builder | ATS-Friendly Online Resume Maker',
     description:
       'Build a resume online free with our ATS-friendly resume builder. No watermark, no sign-up, instant PDF download.',
-    url: 'https://resumer.cv/free-resume-builder',
+    url: 'https://www.resumer.cv/free-resume-builder',
     siteName: 'Resumer.cv',
     type: 'website',
     images: [
       {
-        url: 'https://resumer.cv/opengraph-image',
+        url: 'https://www.resumer.cv/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'Resumer.cv free ATS-friendly resume builder',
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: 'Free Resume Builder | ATS-Friendly Online Resume Maker',
     description:
       'Build a resume online free with our ATS-friendly resume builder. No watermark, no sign-up, instant PDF download.',
-    images: ['https://resumer.cv/opengraph-image'],
+    images: ['https://www.resumer.cv/opengraph-image'],
   },
 };
 

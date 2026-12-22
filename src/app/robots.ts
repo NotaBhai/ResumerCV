@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/builder', '/ats-checker', '/templates'],
+        disallow: ['/api/'],
       },
       {
         userAgent: 'Mediapartners-Google',
@@ -17,7 +17,6 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
       },
     ],
-    sitemap: 'https://resumer.cv/sitemap.xml',
-    host: 'https://resumer.cv',
+    sitemap: 'https://www.resumer.cv/sitemap.xml',
   };
 }

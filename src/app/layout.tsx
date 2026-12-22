@@ -8,7 +8,7 @@ import { ADSENSE_CLIENT_ID, HAS_ADSENSE_CLIENT } from '@/lib/adsense';
 import React from 'react';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://resumer.cv'),
+  metadataBase: new URL('https://www.resumer.cv'),
   title: {
     default: 'Resumer.cv | Free ATS Resume Builder & ATS Scanner',
     template: '%s | Resumer.cv',
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   authors: [{ name: 'Resumer.cv' }],
   creator: 'Resumer.cv',
   publisher: 'Resumer.cv',
-  alternates: { canonical: 'https://resumer.cv' },
+  alternates: { canonical: 'https://www.resumer.cv' },
   robots: {
     index: true,
     follow: true,
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: 'Resumer.cv',
     locale: 'en_US',
-    url: 'https://resumer.cv',
+    url: 'https://www.resumer.cv',
     title: 'Resumer.cv | Free ATS Resume Builder & ATS Scanner',
     description:
       'Build a resume online free with our ATS-friendly resume builder and check your ATS score instantly. No watermark, no sign-up.',

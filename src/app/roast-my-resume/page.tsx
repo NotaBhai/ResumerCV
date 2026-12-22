@@ -36,17 +36,17 @@ export const metadata: Metadata = {
     '6 second resume test',
     'ats resume checker',
   ],
-  alternates: { canonical: 'https://resumer.cv/roast-my-resume' },
+  alternates: { canonical: 'https://www.resumer.cv/roast-my-resume' },
   openGraph: {
     title: 'Roast My Resume Free: Brutally Honest Resume Roaster & Review',
     description:
       'Everyone else was polite. We won’t be. Upload your resume PDF or paste text for an instant, privacy-first resume roast, 6-second recruiter test, and bullet rewrites.',
-    url: 'https://resumer.cv/roast-my-resume',
+    url: 'https://www.resumer.cv/roast-my-resume',
     siteName: 'Resumer.cv',
     type: 'website',
     images: [
       {
-        url: 'https://resumer.cv/opengraph-image',
+        url: 'https://www.resumer.cv/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'Resumer.cv Free Resume Roast Tool',
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     title: 'Roast My Resume Free: Brutally Honest Resume Roaster & Review',
     description:
       'Get an instant resume roast, 6-second recruiter verdict, buzzword audit, and bullet rewrites — 100% free & private.',
-    images: ['https://resumer.cv/opengraph-image'],
+    images: ['https://www.resumer.cv/opengraph-image'],
   },
 };
 
@@ -192,8 +192,6 @@ export default function RoastMyResumePage() {
       description:
         'A free, privacy-first resume roaster that delivers a brutally honest 6-second recruiter audit, buzzword scan, ATS check, and line-by-line bullet rewrites in your browser.',
       path: '/roast-my-resume',
-      ratingValue: '4.9',
-      ratingCount: '2840',
     }),
     howToSchema({
       name: 'How to roast your resume and fix weak bullet points for free',

@@ -7,12 +7,12 @@ export const metadata: Metadata = {
   title: 'Terms of Service',
   description:
     'Read the Terms of Service for using Resumer.cv, our free ATS resume builder, ATS resume scanner, resume roast tool, and resume templates.',
-  alternates: { canonical: 'https://resumer.cv/terms-of-service' },
+  alternates: { canonical: 'https://www.resumer.cv/terms-of-service' },
   openGraph: {
     title: 'Terms of Service | Resumer.cv',
     description:
       'Terms and conditions governing the free use of Resumer.cv tools and templates.',
-    url: 'https://resumer.cv/terms-of-service',
+    url: 'https://www.resumer.cv/terms-of-service',
     siteName: 'Resumer.cv',
     type: 'website',
   },
@@ -23,7 +23,7 @@ export default function TermsOfServicePage() {
     {
       '@type': 'WebPage',
       name: 'Terms of Service — Resumer.cv',
-      url: 'https://resumer.cv/terms-of-service',
+      url: 'https://www.resumer.cv/terms-of-service',
       description: 'Terms of Service for Resumer.cv.',
     },
     breadcrumbSchema([

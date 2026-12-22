@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: { role: string } })
   }
 
   const guide = templateGuides[resume.id];
-  const url = `https://resumer.cv/ats-friendly-resume-templates/${resume.id}`;
+  const url = `https://www.resumer.cv/ats-friendly-resume-templates/${resume.id}`;
   const title = guide?.seoTitle || `${resume.title} Resume Template | Free ATS Format`;
   const description =
     guide?.metaDescription ||
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: { params: { role: string } })
       type: 'website',
       images: [
         {
-          url: 'https://resumer.cv/opengraph-image',
+          url: 'https://www.resumer.cv/opengraph-image',
           width: 1200,
           height: 630,
           alt: `Resumer.cv ${resume.title} resume template`,
@@ -59,7 +59,7 @@ export async function generateMetadata({ params }: { params: { role: string } })
       card: 'summary_large_image',
       title,
       description,
-      images: ['https://resumer.cv/opengraph-image'],
+      images: ['https://www.resumer.cv/opengraph-image'],
     },
   };
 }
@@ -104,8 +104,6 @@ export default function RoleTemplatePage({ params }: { params: { role: string } 
         guide?.metaDescription ||
         `A free, ATS-friendly ${resume.title} resume template editable online and downloadable as a clean PDF.`,
       path: `/ats-friendly-resume-templates/${resume.id}`,
-      ratingValue: '4.9',
-      ratingCount: '1420',
     }),
     faqPageSchema(faqs),
     breadcrumbSchema([
@@ -336,7 +334,7 @@ export default function RoleTemplatePage({ params }: { params: { role: string } 
           <h2 className="mb-4 text-xl font-bold text-gray-900">
             Related ATS resume templates
           </h2>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {relatedTemplates.map((rel) => (
               <Link
                 key={rel.id}

@@ -12,12 +12,12 @@ export const metadata: Metadata = {
   title: 'Resumer.cv | Free ATS Resume Builder & ATS Scanner',
   description:
     'Build a resume online free with our ATS-friendly resume builder and check your ATS score instantly. No watermark, no sign-up, instant PDF download.',
-  alternates: { canonical: 'https://resumer.cv' },
+  alternates: { canonical: 'https://www.resumer.cv' },
   openGraph: {
     title: 'Resumer.cv | Free ATS Resume Builder & ATS Scanner',
     description:
       'Build a resume online free with our ATS-friendly resume builder and check your ATS score instantly. No watermark, no sign-up.',
-    url: 'https://resumer.cv',
+    url: 'https://www.resumer.cv',
     siteName: 'Resumer.cv',
     type: 'website',
   },
@@ -59,8 +59,6 @@ export default function Home() {
       description:
         'A free, privacy-first resume builder and ATS scanner that helps you create ATS-friendly PDF resumes with no watermark and no sign-up.',
       path: '/',
-      ratingValue: '4.8',
-      ratingCount: '3120',
     }),
     faqPageSchema(HOME_FAQS),
     breadcrumbSchema([{ name: 'Home', path: '/' }]),
@@ -192,6 +190,40 @@ export default function Home() {
               View templates <span aria-hidden="true">&rarr;</span>
             </span>
           </Link>
+        </div>
+
+        {/* Popular role template links */}
+        <div className="mt-10 border-t border-gray-200 pt-10">
+          <div className="mb-5 flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-end">
+            <h2 className="text-xl font-bold text-gray-900 sm:text-2xl">
+              Popular ATS resume templates
+            </h2>
+            <Link
+              href="/ats-friendly-resume-templates"
+              className="text-sm font-semibold text-blue-600 hover:text-blue-700"
+            >
+              View all templates <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
+            {[
+              { id: 'software-engineer', label: 'Software Engineer resume template' },
+              { id: 'data-analyst', label: 'Data Analyst resume template' },
+              { id: 'registered-nurse', label: 'Registered Nurse resume template' },
+              { id: 'ui-ux-designer', label: 'UI/UX Designer resume template' },
+              { id: 'mechanical-engineer', label: 'Mechanical Engineer resume template' },
+              { id: 'fresh-graduate', label: 'Fresh Graduate resume template' },
+            ].map((role) => (
+              <Link
+                key={role.id}
+                href={`/ats-friendly-resume-templates/${role.id}`}
+                className="flex items-center justify-between rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-800 shadow-sm transition-all hover:border-blue-500 hover:text-blue-600"
+              >
+                <span>{role.label}</span>
+                <span aria-hidden="true" className="text-blue-600">&rarr;</span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

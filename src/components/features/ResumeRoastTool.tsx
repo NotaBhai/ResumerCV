@@ -158,7 +158,7 @@ export default function ResumeRoastTool() {
       `Verdict: "${report.verdictTitle}"`,
       `6-Second Recruiter Test: ${report.sixSecondTest.decision}`,
       `Quantified Bullets: ${report.sixSecondTest.quantifiedBulletPct}% | Buzzwords Found: ${report.buzzwords.length}`,
-      `Roast your resume free (no sign-up): https://resumer.cv/roast-my-resume`,
+      `Roast your resume free (no sign-up): https://www.resumer.cv/roast-my-resume`,
     ].join('\n');
     copyText(summary, 'share-summary');
   };

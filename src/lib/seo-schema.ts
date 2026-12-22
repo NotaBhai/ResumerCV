@@ -2,7 +2,7 @@
 // Centralizes structured data (JSON-LD) generation so every page emits a
 // valid, consistent schema graph without duplication.
 
-export const SITE_URL = 'https://resumer.cv';
+export const SITE_URL = 'https://www.resumer.cv';
 export const SITE_NAME = 'Resumer.cv';
 
 export type FaqItem = { question: string; answer: string };
@@ -14,14 +14,10 @@ export function webApplicationSchema({
   name,
   description,
   path,
-  ratingValue = '4.8',
-  ratingCount = '1284',
 }: {
   name: string;
   description: string;
   path: string;
-  ratingValue?: string;
-  ratingCount?: string;
 }) {
   return {
     '@type': 'WebApplication',
@@ -35,13 +31,6 @@ export function webApplicationSchema({
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'USD',
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue,
-      ratingCount,
-      bestRating: '5',
-      worstRating: '1',
     },
   };
 }
